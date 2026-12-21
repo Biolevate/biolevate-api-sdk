@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**List[FSProviderExternal]**](FSProviderExternal.md) |  | [optional] 
-**total_pages** | **int** |  | [optional] 
-**total_elements** | **int** |  | [optional] 
-**has_next** | **bool** |  | [optional] 
+**data** | [**List[FSProviderExternal]**](FSProviderExternal.md) |  | [optional]
+**has_next** | **bool** |  | [optional]
+**total_elements** | **int** |  | [optional]
+**total_pages** | **int** |  | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ page_data_fs_provider_external_dict = page_data_fs_provider_external_instance.to
 page_data_fs_provider_external_from_dict = PageDataFSProviderExternal.from_dict(page_data_fs_provider_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**site_url** | **str** |  | 
-**document_library** | **str** |  | 
-**tenant_id** | **str** |  | 
+**document_library** | **str** |  |
+**site_url** | **str** |  |
+**tenant_id** | **str** |  |
 
 ## Example
 
@@ -27,5 +27,3 @@ fs_provider_sharepoint_online_config_external_dict = fs_provider_sharepoint_onli
 fs_provider_sharepoint_online_config_external_from_dict = FSProviderSharepointOnlineConfigExternal.from_dict(fs_provider_sharepoint_online_config_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

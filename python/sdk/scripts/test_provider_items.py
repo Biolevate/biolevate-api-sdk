@@ -51,13 +51,10 @@ async def main() -> None:
     presigned_file_content = f"Presigned upload content {timestamp}".encode()
 
     provider_id: str | None = None
-    folder_created = False
-    file_uploaded = False
     renamed_file_name: str | None = None
     renamed_folder_name: str | None = None
     actual_file_key: str | None = None
     actual_folder_key: str | None = None
-    folder_rename_succeeded = False
     presigned_file_uploaded = False
     presigned_upload_supported = True
 
@@ -102,12 +99,13 @@ async def main() -> None:
 
         # Test 2: Create folder
         async def test_create_folder() -> dict[str, Any]:
-            nonlocal folder_created
+            nonlocal actual_folder_key
             result = await client.items.create_folder(
                 provider_id,  # type: ignore[arg-type]
                 key=f"{test_folder_name}/",
             )
-            folder_created = True
+            actual_folder_key = result.key
+            assert actual_folder_key, "Folder creation did not return a key"
             return {
                 "folder_created": test_folder_name,
                 "folder_key": result.key,
@@ -119,12 +117,16 @@ async def main() -> None:
             expected_message=f"Created folder {test_folder_name}",
         )
 
+        if not actual_folder_key:
+            runner.print_and_save()
+            return
+
         # Test 3: Verify folder can be listed (go into the folder)
         async def test_verify_folder_accessible() -> dict[str, Any]:
-            result = await client.items.list(provider_id, key=f"{test_folder_name}/")  # type: ignore[arg-type]
+            result = await client.items.list(provider_id, key=actual_folder_key)  # type: ignore[arg-type]
             return {
                 "folder_accessible": True,
-                "folder_path": f"{test_folder_name}/",
+                "folder_path": actual_folder_key,
                 "items_in_folder": len(result.items) if result.items else 0,
             }
 
@@ -136,16 +138,17 @@ async def main() -> None:
 
         # Test 4: Upload file directly (multipart)
         async def test_upload_direct() -> dict[str, Any]:
-            nonlocal file_uploaded
+            nonlocal actual_file_key
             file_obj = io.BytesIO(test_file_content)
             result = await client.items.upload(
                 provider_id,  # type: ignore[arg-type]
-                key=f"{test_folder_name}/",
+                key=actual_folder_key,
                 file=file_obj,
                 file_name=test_file_name,
                 mime_type="text/plain",
             )
-            file_uploaded = True
+            actual_file_key = result.key
+            assert actual_file_key, "Upload did not return a file key"
             return {
                 "file_key": result.key,
                 "file_type": result.type,
@@ -159,7 +162,7 @@ async def main() -> None:
 
         # Test 5: Verify file exists in listing
         async def test_verify_file_exists() -> dict[str, Any]:
-            result = await client.items.list(provider_id, key=f"{test_folder_name}/")  # type: ignore[arg-type]
+            result = await client.items.list(provider_id, key=actual_folder_key)  # type: ignore[arg-type]
             file_found = False
             if result.items:
                 for item in result.items:
@@ -178,10 +181,11 @@ async def main() -> None:
         # Test 6: Rename file
         async def test_rename_file() -> dict[str, Any]:
             nonlocal renamed_file_name, actual_file_key
+            assert actual_file_key, "Upload did not return a file key"
             renamed_file_name = f"renamed-{test_file_name}"
             result = await client.items.rename(
                 provider_id,  # type: ignore[arg-type]
-                key=f"{test_folder_name}/{test_file_name}",
+                key=actual_file_key,
                 new_name=renamed_file_name,
             )
             actual_file_key = result.key
@@ -200,23 +204,19 @@ async def main() -> None:
 
         # Test 7: Rename folder
         async def test_rename_folder() -> dict[str, Any]:
-            nonlocal renamed_folder_name, folder_rename_succeeded, actual_folder_key
+            nonlocal renamed_folder_name, actual_folder_key
             renamed_folder_name = f"{test_folder_name}-RENAMED"
             result = await client.items.rename(
                 provider_id,  # type: ignore[arg-type]
-                key=f"{test_folder_name}/",
+                key=actual_folder_key,
                 new_name=renamed_folder_name,
             )
-            folder_rename_succeeded = True
+            assert result.key and result.key.endswith(f"{renamed_folder_name}/")
             actual_folder_key = result.key
-            expected_key = f"{renamed_folder_name}/"
-            if result.key != expected_key:
-                print(f"Warning: Expected key '{expected_key}', got '{result.key}'")
             return {
                 "old_name": test_folder_name,
                 "new_name": get_name_from_key(result.key) if result.key else None,
                 "actual_key": result.key,
-                "expected_key": expected_key,
                 "type": result.type,
             }
 
@@ -226,11 +226,7 @@ async def main() -> None:
             expected_message="Folder renamed successfully",
         )
 
-        # Use actual folder key from rename result, falling back to expected path
-        if folder_rename_succeeded and actual_folder_key:
-            current_folder_key = actual_folder_key.rstrip("/")
-        else:
-            current_folder_key = test_folder_name
+        current_folder_key = actual_folder_key.rstrip("/")
 
         # Test 8: Get download URL
         download_url: str | None = None

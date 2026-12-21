@@ -6,9 +6,9 @@ Presigned upload URL response
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**url** | **str** | Presigned URL for direct upload (null if not supported) | [optional] 
-**expires_in_seconds** | **int** | Time in seconds until the URL expires | [optional] 
-**supported** | **bool** | Whether presigned upload is supported by this provider | [optional] 
+**expires_in_seconds** | **int** | Time in seconds until the URL expires | [optional]
+**supported** | **bool** | Whether presigned upload is supported by this provider | [optional]
+**url** | **str** | Presigned URL for direct upload (null if not supported) | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ upload_url_response_dict = upload_url_response_instance.to_dict()
 upload_url_response_from_dict = UploadUrlResponse.from_dict(upload_url_response_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

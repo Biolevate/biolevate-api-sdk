@@ -6,6 +6,7 @@ import argparse
 import os
 import sys
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 if TYPE_CHECKING:
     from biolevate import BiolevateClient
@@ -18,7 +19,7 @@ def get_base_parser(description: str = "Biolevate SDK script") -> argparse.Argum
         description: Script description for help text.
 
     Returns:
-        Configured argument parser with --api-url and --token options.
+        Configured argument parser with API, token and workspace options.
     """
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument(
@@ -31,6 +32,12 @@ def get_base_parser(description: str = "Biolevate SDK script") -> argparse.Argum
         default=os.getenv("BIOLEVATE_TOKEN"),
         help="Authentication token (or set BIOLEVATE_TOKEN env var)",
     )
+    parser.add_argument(
+        "--workspace-id",
+        type=UUID,
+        default=os.getenv("BIOLEVATE_WORKSPACE_ID"),
+        help="Workspace UUID (or set BIOLEVATE_WORKSPACE_ID)",
+    )
     return parser
 
 
@@ -38,7 +45,7 @@ def create_client(args: argparse.Namespace) -> BiolevateClient:
     """Create a BiolevateClient from parsed arguments.
 
     Args:
-        args: Parsed command line arguments with api_url and token.
+        args: Parsed command line arguments with api_url, token and workspace_id.
 
     Returns:
         Configured BiolevateClient instance.
@@ -56,7 +63,11 @@ def create_client(args: argparse.Namespace) -> BiolevateClient:
         print("Error: --token is required (or set BIOLEVATE_TOKEN)", file=sys.stderr)
         sys.exit(1)
 
-    return BiolevateClient(base_url=args.api_url, token=args.token)
+    if not args.workspace_id:
+        print("Error: --workspace-id is required (or set BIOLEVATE_WORKSPACE_ID)", file=sys.stderr)
+        sys.exit(1)
+
+    return BiolevateClient(base_url=args.api_url, token=args.token, workspace_id=args.workspace_id)
 
 
 def print_table(headers: list[str], rows: list[list[str]]) -> None:

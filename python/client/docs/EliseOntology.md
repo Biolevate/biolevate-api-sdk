@@ -5,9 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**concept_id** | [**EntityId**](EntityId.md) |  | 
-**name** | **str** |  | 
-**metas** | [**Dict[str, EliseOntologyMeta]**](EliseOntologyMeta.md) |  | [optional] 
+**concept_id** | [**EntityId**](EntityId.md) |  |
+**metas** | [**Dict[str, EliseOntologyMeta]**](EliseOntologyMeta.md) |  | [optional]
+**name** | **str** |  |
+**workspace_id** | **UUID** |  | [optional]
 
 ## Example
 
@@ -27,5 +28,3 @@ elise_ontology_dict = elise_ontology_instance.to_dict()
 elise_ontology_from_dict = EliseOntology.from_dict(elise_ontology_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

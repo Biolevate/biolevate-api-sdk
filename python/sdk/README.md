@@ -15,9 +15,11 @@ pip install biolevate
 
 Requires Python 3.11+.
 
-## Authentication
+## Authentication and workspaces
 
-The Biolevate API uses Bearer token authentication via a Personal Access Token (PAT). Tokens are provided by Biolevate upon request. Self-service token management through the Elise admin portal is coming soon.
+The Biolevate API uses Bearer token authentication via a Personal Access Token (PAT). For Server 3.3, pass the workspace UUID as the required keyword argument `workspace_id` when constructing the client. It accepts a string or `uuid.UUID` and is validated before any HTTP request.
+
+Keep `base_url` set to the instance origin. The SDK includes `/api/core/workspaces/{workspaceId}` in every route. To use another workspace, create a second client. Existing resource calls keep the same arguments.
 
 ```python
 from biolevate import BiolevateClient
@@ -25,13 +27,15 @@ from biolevate import BiolevateClient
 client = BiolevateClient(
     base_url="https://<your-elise-domain>",
     token="<your-pat>",
+    workspace_id="<your-workspace-uuid>",
 )
 ```
 
 The client can also be used as an async context manager:
 
 ```python
-async with BiolevateClient(base_url="...", token="...") as client:
+async with client:
+    print(client.workspace_id)
     providers = await client.providers.list()
 ```
 
@@ -43,10 +47,14 @@ from biolevate import BiolevateClient
 
 
 async def main():
-    async with BiolevateClient(base_url="https://<your-elise-domain>", token="<your-pat>") as client:
+    async with BiolevateClient(
+        base_url="https://<your-elise-domain>",
+        token="<your-pat>",
+        workspace_id="<your-workspace-uuid>",
+    ) as client:
         providers = await client.providers.list()
         for provider in providers.data:
-            print(provider.name, provider.type_)
+            print(provider.name, provider.type)
 
 
 asyncio.run(main())
@@ -65,36 +73,41 @@ print(f"{page.total_elements} providers found")
 for provider in page.data:
     print(provider.id.id)  # UUID used in subsequent calls
     print(provider.name)
-    print(provider.type_)  # S3, AZURE, GCS, LOCAL, ...
+    print(provider.type)  # S3, AZURE, GCS, LOCAL, ...
 
 provider = await client.providers.get("uuid-here")
 ```
 
 ### Provider Items
 
-Manage files and folders within a provider's storage backend.
+Manage files and folders within a provider's storage backend. Reuse the key returned by the server.
+The default provider includes the workspace prefix in its keys.
 
 ```python
 # List items at a path
-items = await client.provider_items.list(provider_id="uuid", key="path/to/folder/")
+items = await client.items.list(provider_id="uuid", key="path/to/folder/")
 
 # Upload a file
 with open("report.pdf", "rb") as f:
-    item = await client.provider_items.upload(
+    item = await client.items.upload(
         provider_id="uuid",
-        key="reports/report.pdf",
-        content=f.read(),
-        content_type="application/pdf",
+        key="reports/",
+        file=f,
+        file_name="report.pdf",
+        mime_type="application/pdf",
     )
 
 # Create a folder
-folder = await client.provider_items.create_folder(provider_id="uuid", key="reports/2024/")
+folder = await client.items.create_folder(provider_id="uuid", key="reports/2024/")
+
+# Download through the workspace API
+content = await client.items.get_file_content(provider_id="uuid", key=item.key)
 
 # Get a pre-signed download URL
-url = await client.provider_items.get_download_url(provider_id="uuid", key="reports/report.pdf")
+url = await client.items.get_download_url(provider_id="uuid", key=item.key)
 
 # Delete an item
-await client.provider_items.delete(provider_id="uuid", key="reports/old-report.pdf")
+await client.items.delete(provider_id="uuid", key="reports/old-report.pdf")
 ```
 
 ### Files
@@ -105,7 +118,7 @@ Index a provider item as an EliseFile to make it available for AI-powered analys
 # Index a file (triggers AI analysis)
 file = await client.files.create(
     provider_id="provider-uuid",
-    key="reports/report.pdf",
+    key=item.key,
 )
 print(file.id.id)  # UUID of the indexed EliseFile
 
@@ -134,15 +147,15 @@ collection = await client.collections.create(name="Q4 Reports", description="All
 page = await client.collections.list(query="Q4")
 
 # Add/remove files
-await client.collections.add_file(collection_id=collection.id.id, file_id="file-uuid")
-await client.collections.remove_file(collection_id=collection.id.id, file_id="file-uuid")
+await client.collections.add_file(collection_id=str(collection.id.id), file_id="file-uuid")
+await client.collections.remove_file(collection_id=str(collection.id.id), file_id="file-uuid")
 
 # List files in a collection
-files = await client.collections.list_files(collection_id=collection.id.id)
+files = await client.collections.list_files(collection_id=str(collection.id.id))
 
 # Update or delete
-await client.collections.update(collection_id=collection.id.id, name="Q4 Reports 2024")
-await client.collections.delete(collection_id=collection.id.id)
+await client.collections.update(collection_id=str(collection.id.id), name="Q4 Reports 2024")
+await client.collections.delete(collection_id=str(collection.id.id))
 ```
 
 ### Question Answering
@@ -152,7 +165,7 @@ Ask natural-language questions about indexed documents. Jobs run asynchronously 
 ```python
 from biolevate import QuestionInput
 
-job = await client.question_answering.create_job(
+job = await client.qa.create_job(
     file_ids=["file-uuid-1", "file-uuid-2"],
     collection_ids=[],
     questions=[
@@ -173,19 +186,21 @@ job = await client.question_answering.create_job(
 import asyncio
 
 while True:
-    status = await client.question_answering.get_job(job.id.id)
-    if status.status in ("SUCCESS", "FAILED"):
+    status = await client.qa.get_job(job.job_id)
+    if status.status in ("FAILED", "ABORTED"):
+        raise RuntimeError(status.error_message)
+    if status.status == "SUCCESS":
         break
     await asyncio.sleep(2)
 
 # Retrieve answers
-results = await client.question_answering.get_job_outputs(job.id.id)
-for result in results:
+outputs = await client.qa.get_job_outputs(job.job_id)
+for result in outputs.results or []:
     print(result.question, "->", result.raw_value)
     print("Source:", result.explanation)
 
 # Retrieve source annotations (passages used by the AI)
-annotations = await client.question_answering.get_job_annotations(job.id.id)
+annotations = await client.qa.get_job_annotations(job.job_id)
 ```
 
 ### Extraction
@@ -221,14 +236,16 @@ job = await client.extraction.create_job(
 import asyncio
 
 while True:
-    status = await client.extraction.get_job(job.id.id)
-    if status.status in ("SUCCESS", "FAILED"):
+    status = await client.extraction.get_job(job.job_id)
+    if status.status in ("FAILED", "ABORTED"):
+        raise RuntimeError(status.error_message)
+    if status.status == "SUCCESS":
         break
     await asyncio.sleep(2)
 
 # Retrieve extracted values
-results = await client.extraction.get_job_outputs(job.id.id)
-for result in results:
+outputs = await client.extraction.get_job_outputs(job.job_id)
+for result in outputs.results or []:
     print(result.meta, "->", result.answer)
     print("Explanation:", result.explanation)
 ```
@@ -282,6 +299,8 @@ for row in outputs.entity_extraction.rows:
 ### Find Similar Files
 
 Create a job that matches source identifiers against local files and remote bibliographic search results.
+Metadata-only matches use `MetadataOnlyOntology`, which can have a null `concept_id`.
+Ontologies attached to indexed files still require a concept ID.
 
 ```python
 from biolevate import SourceIdentifiers
@@ -328,6 +347,10 @@ except BiolevateError:
 
 ## Development
 
+The scripts under `sdk/scripts/` accept `--workspace-id` or the environment variable
+`BIOLEVATE_WORKSPACE_ID`. Integration tests use the environment variable and create
+temporary resources in that workspace.
+
 ```bash
 # Install with dev dependencies
 cd python && uv sync --all-extras
@@ -336,7 +359,8 @@ cd python && uv sync --all-extras
 uv run pytest sdk/tests/unit -v
 
 # Run integration tests (requires a live Elise instance)
-BIOLEVATE_API_URL=https://<your-elise-domain> BIOLEVATE_TOKEN=<your-pat> \
+BIOLEVATE_API_URL="https://<your-elise-domain>" BIOLEVATE_TOKEN="<your-pat>" \
+  BIOLEVATE_WORKSPACE_ID="<your-workspace-uuid>" \
   uv run pytest sdk/tests/integration -v
 
 # Lint and format

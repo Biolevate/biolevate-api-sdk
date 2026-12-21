@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**meta_data** | **object** |  | [optional] 
+**meta_data** | **object** |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ elise_external_document_statement_dict = elise_external_document_statement_insta
 elise_external_document_statement_from_dict = EliseExternalDocumentStatement.from_dict(elise_external_document_statement_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

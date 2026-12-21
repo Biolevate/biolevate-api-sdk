@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
-**question** | **str** |  | [optional] 
-**answer_type** | [**ExpectedAnswerTypeDto**](ExpectedAnswerTypeDto.md) |  | [optional] 
-**guidelines** | **str** |  | [optional] 
-**expected_answer** | **str** |  | [optional] 
-**input_question_ids** | **List[str]** |  | [optional] 
+**answer_type** | [**ExpectedAnswerTypeDto**](ExpectedAnswerTypeDto.md) |  | [optional]
+**expected_answer** | **str** |  | [optional]
+**guidelines** | **str** |  | [optional]
+**id** | **str** |  | [optional]
+**input_question_ids** | **List[str]** |  | [optional]
+**question** | **str** |  | [optional]
 
 ## Example
 
@@ -30,5 +30,3 @@ elise_question_input_dict = elise_question_input_instance.to_dict()
 elise_question_input_from_dict = EliseQuestionInput.from_dict(elise_question_input_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**container_name** | **str** |  | 
-**account_name** | **str** |  | [optional] 
-**use_workload_identity** | **bool** |  | [optional] 
-**workload_identity_enabled** | **bool** |  | [optional] 
-**connection_string_enabled** | **bool** |  | [optional] 
-**endpoint_url** | **str** |  | [optional] 
+**account_name** | **str** |  | [optional]
+**connection_string_enabled** | **bool** |  | [optional]
+**container_name** | **str** |  |
+**endpoint_url** | **str** |  | [optional]
+**use_workload_identity** | **bool** |  | [optional]
+**workload_identity_enabled** | **bool** |  | [optional]
 
 ## Example
 
@@ -30,5 +30,3 @@ fs_provider_azure_config_external_dict = fs_provider_azure_config_external_insta
 fs_provider_azure_config_external_from_dict = FSProviderAzureConfigExternal.from_dict(fs_provider_azure_config_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

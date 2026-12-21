@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**bucket_name** | **str** |  | 
-**region** | **str** |  | 
-**project_id** | **str** |  | 
+**bucket_name** | **str** |  |
+**project_id** | **str** |  |
+**region** | **str** |  |
 
 ## Example
 
@@ -27,5 +27,3 @@ fs_provider_gcs_config_external_dict = fs_provider_gcs_config_external_instance.
 fs_provider_gcs_config_external_from_dict = FSProviderGCSConfigExternal.from_dict(fs_provider_gcs_config_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

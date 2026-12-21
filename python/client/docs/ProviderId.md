@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **UUID** |  | [optional] 
-**entity_type** | **str** |  | [optional] 
+**entity_type** | **str** |  | [optional]
+**id** | **UUID** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ provider_id_dict = provider_id_instance.to_dict()
 provider_id_from_dict = ProviderId.from_dict(provider_id_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

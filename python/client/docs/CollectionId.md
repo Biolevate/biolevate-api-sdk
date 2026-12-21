@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **UUID** |  | [optional] 
-**entity_type** | **str** |  | [optional] 
+**entity_type** | **str** |  | [optional]
+**id** | **UUID** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ collection_id_dict = collection_id_instance.to_dict()
 collection_id_from_dict = CollectionId.from_dict(collection_id_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

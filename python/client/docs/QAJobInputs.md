@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**files** | [**FilesInput**](FilesInput.md) |  | [optional] 
-**questions** | [**List[EliseQuestionInput]**](EliseQuestionInput.md) |  | [optional] 
+**files** | [**FilesInput**](FilesInput.md) |  | [optional]
+**questions** | [**List[EliseQuestionInput]**](EliseQuestionInput.md) |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ qa_job_inputs_dict = qa_job_inputs_instance.to_dict()
 qa_job_inputs_from_dict = QAJobInputs.from_dict(qa_job_inputs_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

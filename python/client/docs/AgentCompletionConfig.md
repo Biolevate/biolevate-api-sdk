@@ -6,9 +6,9 @@ Per-completion LLM knobs for an agent run
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**model** | **str** | Semantic model preset (defaults to BALANCED when omitted) | [optional] 
-**temperature** | **float** | Sampling temperature | [optional] 
-**max_completion_tokens** | **int** | Hard cap on response tokens | [optional] 
+**max_completion_tokens** | **int** | Hard cap on response tokens | [optional]
+**model** | **str** | Semantic LLM model preset; the server resolves it to a technical model name at request time so the public contract stays stable when the underlying models change | [optional]
+**temperature** | **float** | Sampling temperature | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ agent_completion_config_dict = agent_completion_config_instance.to_dict()
 agent_completion_config_from_dict = AgentCompletionConfig.from_dict(agent_completion_config_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

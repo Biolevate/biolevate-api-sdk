@@ -29,7 +29,7 @@ Client SDKs for the [Biolevate API](https://api-docs.biolevatecloud.com/biolevat
 ├── tools/
 │   ├── docker/
 │   ├── openapi-generator-config.yaml
-│   └── patch-*.py                   # Post-generation patches
+│   └── patch-generated-python.py    # Post-generation patches
 └── Makefile
 ```
 
@@ -45,6 +45,9 @@ pip install biolevate
 
 ### Quick Start
 
+Biolevate Server 3.3 requires a workspace UUID on every request. Pass it once as
+`workspace_id` and use the instance origin as `base_url`. Create a separate client for each workspace.
+
 ```python
 import asyncio
 from biolevate import BiolevateClient
@@ -53,10 +56,11 @@ async def main():
     async with BiolevateClient(
         base_url="https://<your-elise-domain>",
         token="<your-pat>",
+        workspace_id="<your-workspace-uuid>",
     ) as client:
         providers = await client.providers.list()
         for provider in providers.data:
-            print(provider.name, provider.type_)
+            print(provider.name, provider.type)
 
 asyncio.run(main())
 ```
@@ -85,13 +89,21 @@ make install-python
 
 ### Regenerating the Python Client
 
+To refresh the public contract from a local server checkout, switch that checkout to
+`release/3.3`, initialize its Git submodules and run the following command with Java 17.
+The Gradle task exports the Core API without a database or a running server.
+
+```bash
+make generate-openapi SERVER_DIR=./biolevate-server
+```
+
 The low-level client is generated from the OpenAPI spec using [OpenAPI Generator](https://openapi-generator.tech) (v7.20.0). Post-generation patches are applied automatically.
 
 ```bash
 make generate-python
 ```
 
-This removes `python/client/`, regenerates it from `openapi/biolevate-api.json`, then applies patches for known quirks in the generated output.
+This removes `python/client/`, regenerates it from `openapi/biolevate-api.json`, then applies patches for nullable JSON fields and multipart streams.
 
 ### Testing
 
@@ -100,7 +112,8 @@ This removes `python/client/`, regenerates it from `openapi/biolevate-api.json`,
 make test-python
 
 # Integration tests (requires a live Elise instance)
-cd python && BIOLEVATE_API_URL=https://<your-elise-domain> BIOLEVATE_TOKEN=<your-pat> \
+cd python && BIOLEVATE_API_URL="https://<your-elise-domain>" BIOLEVATE_TOKEN="<your-pat>" \
+  BIOLEVATE_WORKSPACE_ID="<your-workspace-uuid>" \
   uv run pytest sdk/tests/integration -v
 ```
 

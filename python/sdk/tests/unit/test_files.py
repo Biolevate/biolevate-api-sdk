@@ -1,5 +1,7 @@
 """Unit tests for FilesResource."""
 
+import json
+
 import pytest
 import respx
 from httpx import Response
@@ -16,10 +18,10 @@ class TestFilesList:
     async def test_returns_page_of_files(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         file_page_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files").mock(return_value=Response(200, json=file_page_payload))
+        respx.get(f"{workspace_url}/files").mock(return_value=Response(200, json=file_page_payload))
 
         page = await client.files.list(PROVIDER_ID)
 
@@ -30,10 +32,10 @@ class TestFilesList:
     async def test_sends_provider_id_param(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         file_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/files").mock(return_value=Response(200, json=file_page_payload))
+        route = respx.get(f"{workspace_url}/files").mock(return_value=Response(200, json=file_page_payload))
 
         await client.files.list(PROVIDER_ID)
 
@@ -43,10 +45,10 @@ class TestFilesList:
     async def test_sends_pagination_params(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         file_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/files").mock(return_value=Response(200, json=file_page_payload))
+        route = respx.get(f"{workspace_url}/files").mock(return_value=Response(200, json=file_page_payload))
 
         await client.files.list(PROVIDER_ID, page=1, page_size=5)
 
@@ -57,9 +59,9 @@ class TestFilesList:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files").mock(return_value=Response(401, json={"error": "Unauthorized"}))
+        respx.get(f"{workspace_url}/files").mock(return_value=Response(401, json={"error": "Unauthorized"}))
 
         with pytest.raises(AuthenticationError):
             await client.files.list(PROVIDER_ID)
@@ -68,9 +70,9 @@ class TestFilesList:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files").mock(return_value=Response(403, json={"error": "Forbidden"}))
+        respx.get(f"{workspace_url}/files").mock(return_value=Response(403, json={"error": "Forbidden"}))
 
         with pytest.raises(AuthenticationError):
             await client.files.list(PROVIDER_ID)
@@ -82,22 +84,26 @@ class TestFilesCreate:
     async def test_creates_indexed_file(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         file_payload: dict,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files").mock(return_value=Response(201, json=file_payload))
+        file_payload["workspaceId"] = str(client.workspace_id)
+        route = respx.post(f"{workspace_url}/files").mock(return_value=Response(201, json=file_payload))
 
-        file = await client.files.create(PROVIDER_ID, key="documents/report.pdf")
+        key = f"WORKSPACE/{client.workspace_id}/documents/report.pdf"
+        file = await client.files.create(PROVIDER_ID, key=key)
 
+        assert json.loads(route.calls.last.request.content) == {"providerId": PROVIDER_ID, "key": key}
+        assert file.workspace_id == client.workspace_id
         assert file.name == "report.pdf"
 
     @respx.mock
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files").mock(return_value=Response(404, json={"error": "Not found"}))
+        respx.post(f"{workspace_url}/files").mock(return_value=Response(404, json={"error": "Not found"}))
 
         with pytest.raises(NotFoundError):
             await client.files.create(PROVIDER_ID, key="missing/file.pdf")
@@ -106,9 +112,9 @@ class TestFilesCreate:
     async def test_raises_api_error_on_400(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files").mock(return_value=Response(400, json={"error": "Bad Request"}))
+        respx.post(f"{workspace_url}/files").mock(return_value=Response(400, json={"error": "Bad Request"}))
 
         with pytest.raises(APIError) as exc_info:
             await client.files.create(PROVIDER_ID, key="bad-request.pdf")
@@ -119,9 +125,9 @@ class TestFilesCreate:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files").mock(return_value=Response(401, json={"error": "Unauthorized"}))
+        respx.post(f"{workspace_url}/files").mock(return_value=Response(401, json={"error": "Unauthorized"}))
 
         with pytest.raises(AuthenticationError):
             await client.files.create(PROVIDER_ID, key="x.pdf")
@@ -130,9 +136,9 @@ class TestFilesCreate:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files").mock(return_value=Response(403))
+        respx.post(f"{workspace_url}/files").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.files.create(PROVIDER_ID, key="x.pdf")
@@ -141,9 +147,9 @@ class TestFilesCreate:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/files").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.files.create(PROVIDER_ID, key="x.pdf")
@@ -157,10 +163,10 @@ class TestFilesGet:
     async def test_returns_file_by_id(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         file_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(200, json=file_payload))
+        respx.get(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(200, json=file_payload))
 
         file = await client.files.get(FILE_ID)
 
@@ -171,9 +177,9 @@ class TestFilesGet:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(404, json={"error": "Not found"}))
+        respx.get(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(404, json={"error": "Not found"}))
 
         with pytest.raises(NotFoundError, match="not found"):
             await client.files.get(FILE_ID)
@@ -182,11 +188,9 @@ class TestFilesGet:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}").mock(
-            return_value=Response(401, json={"error": "Unauthorized"})
-        )
+        respx.get(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(401, json={"error": "Unauthorized"}))
 
         with pytest.raises(AuthenticationError):
             await client.files.get(FILE_ID)
@@ -195,9 +199,9 @@ class TestFilesGet:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.files.get(FILE_ID)
@@ -206,9 +210,9 @@ class TestFilesGet:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.files.get(FILE_ID)
@@ -222,9 +226,9 @@ class TestFilesDelete:
     async def test_deletes_file(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(204))
+        respx.delete(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(204))
 
         await client.files.delete(FILE_ID)
 
@@ -232,11 +236,9 @@ class TestFilesDelete:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/files/{FILE_ID}").mock(
-            return_value=Response(404, json={"error": "Not found"})
-        )
+        respx.delete(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(404, json={"error": "Not found"}))
 
         with pytest.raises(NotFoundError):
             await client.files.delete(FILE_ID)
@@ -245,9 +247,9 @@ class TestFilesDelete:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(401))
+        respx.delete(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.files.delete(FILE_ID)
@@ -256,9 +258,9 @@ class TestFilesDelete:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(403))
+        respx.delete(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.files.delete(FILE_ID)
@@ -267,9 +269,9 @@ class TestFilesDelete:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/files/{FILE_ID}").mock(return_value=Response(500))
+        respx.delete(f"{workspace_url}/files/{FILE_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.files.delete(FILE_ID)
@@ -283,9 +285,9 @@ class TestFilesReindex:
     async def test_triggers_reindex(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        route = respx.post(f"{base_url}/api/core/files/{FILE_ID}/reindex").mock(return_value=Response(202))
+        route = respx.post(f"{workspace_url}/files/{FILE_ID}/reindex").mock(return_value=Response(202))
 
         await client.files.reindex(FILE_ID)
 
@@ -295,9 +297,9 @@ class TestFilesReindex:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/reindex").mock(
+        respx.post(f"{workspace_url}/files/{FILE_ID}/reindex").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -308,9 +310,9 @@ class TestFilesReindex:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/reindex").mock(return_value=Response(401))
+        respx.post(f"{workspace_url}/files/{FILE_ID}/reindex").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.files.reindex(FILE_ID)
@@ -319,9 +321,9 @@ class TestFilesReindex:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/reindex").mock(return_value=Response(403))
+        respx.post(f"{workspace_url}/files/{FILE_ID}/reindex").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.files.reindex(FILE_ID)
@@ -330,9 +332,9 @@ class TestFilesReindex:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/reindex").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/files/{FILE_ID}/reindex").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.files.reindex(FILE_ID)
@@ -346,7 +348,7 @@ class TestFilesGetOntologies:
     async def test_returns_list_of_ontologies(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         payload = [
             {
@@ -355,7 +357,7 @@ class TestFilesGetOntologies:
                 "metas": {},
             },
         ]
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}/ontologies").mock(return_value=Response(200, json=payload))
+        respx.get(f"{workspace_url}/files/{FILE_ID}/ontologies").mock(return_value=Response(200, json=payload))
 
         result = await client.files.get_ontologies(FILE_ID)
 
@@ -366,9 +368,9 @@ class TestFilesGetOntologies:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}/ontologies").mock(
+        respx.get(f"{workspace_url}/files/{FILE_ID}/ontologies").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -379,9 +381,9 @@ class TestFilesGetOntologies:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}/ontologies").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/files/{FILE_ID}/ontologies").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.files.get_ontologies(FILE_ID)
@@ -390,9 +392,9 @@ class TestFilesGetOntologies:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}/ontologies").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/files/{FILE_ID}/ontologies").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.files.get_ontologies(FILE_ID)
@@ -401,9 +403,9 @@ class TestFilesGetOntologies:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/files/{FILE_ID}/ontologies").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/files/{FILE_ID}/ontologies").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.files.get_ontologies(FILE_ID)
@@ -417,9 +419,9 @@ class TestFilesRecomputeOntologies:
     async def test_triggers_recompute(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        route = respx.post(f"{base_url}/api/core/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(202))
+        route = respx.post(f"{workspace_url}/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(202))
 
         await client.files.recompute_ontologies(FILE_ID)
 
@@ -429,9 +431,9 @@ class TestFilesRecomputeOntologies:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/recompute-ontologies").mock(
+        respx.post(f"{workspace_url}/files/{FILE_ID}/recompute-ontologies").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -442,9 +444,9 @@ class TestFilesRecomputeOntologies:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(401))
+        respx.post(f"{workspace_url}/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.files.recompute_ontologies(FILE_ID)
@@ -453,9 +455,9 @@ class TestFilesRecomputeOntologies:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(403))
+        respx.post(f"{workspace_url}/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.files.recompute_ontologies(FILE_ID)
@@ -464,9 +466,9 @@ class TestFilesRecomputeOntologies:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/files/{FILE_ID}/recompute-ontologies").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.files.recompute_ontologies(FILE_ID)

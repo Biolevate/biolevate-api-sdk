@@ -5,15 +5,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**job_id** | **str** |  | [optional] 
-**status** | **str** |  | [optional] 
-**created_time** | **int** |  | [optional] 
-**modified_time** | **int** |  | [optional] 
-**execution_time_ms** | **int** |  | [optional] 
-**error_message** | **str** |  | [optional] 
-**sources** | [**SearchSources**](SearchSources.md) |  | [optional] 
-**result** | [**List[SourceMatches]**](SourceMatches.md) |  | [optional] 
-**statistics** | [**JobStatistics**](JobStatistics.md) |  | [optional] 
+**created_time** | **int** |  | [optional]
+**error_message** | **str** |  | [optional]
+**execution_time_ms** | **int** |  | [optional]
+**job_id** | **str** |  | [optional]
+**modified_time** | **int** |  | [optional]
+**result** | [**List[SourceMatches]**](SourceMatches.md) |  | [optional]
+**sources** | [**SearchSources**](SearchSources.md) |  | [optional]
+**statistics** | [**JobStatistics**](JobStatistics.md) |  | [optional]
+**status** | **str** |  | [optional]
 
 ## Example
 
@@ -33,5 +33,3 @@ find_similar_api_job_dto_dict = find_similar_api_job_dto_instance.to_dict()
 find_similar_api_job_dto_from_dict = FindSimilarApiJobDto.from_dict(find_similar_api_job_dto_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

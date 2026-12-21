@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**files** | [**FilesInput**](FilesInput.md) |  | [optional] 
-**metas** | [**List[EliseMetaInput]**](EliseMetaInput.md) |  | [optional] 
-**config** | [**JobLaunchConfig**](JobLaunchConfig.md) |  | [optional] 
+**config** | [**JobLaunchConfig**](JobLaunchConfig.md) |  | [optional]
+**files** | [**FilesInput**](FilesInput.md) |  | [optional]
+**metas** | [**List[EliseMetaInput]**](EliseMetaInput.md) |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ create_extract_request_dict = create_extract_request_instance.to_dict()
 create_extract_request_from_dict = CreateExtractRequest.from_dict(create_extract_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

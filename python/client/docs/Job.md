@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**job_id** | **str** |  | [optional] 
-**status** | **str** |  | [optional] 
-**task_type** | **str** |  | [optional] 
-**created_time** | **int** |  | [optional] 
-**execution_time** | **float** |  | [optional] 
-**error_message** | **str** |  | [optional] 
-**name** | **str** |  | [optional] 
-**archived** | **bool** |  | [optional] 
+**archived** | **bool** |  | [optional]
+**created_time** | **int** |  | [optional]
+**error_message** | **str** |  | [optional]
+**execution_time** | **float** |  | [optional]
+**job_id** | **str** |  | [optional]
+**name** | **str** |  | [optional]
+**status** | **str** |  | [optional]
+**task_type** | **str** |  | [optional]
 
 ## Example
 
@@ -32,5 +32,3 @@ job_dict = job_instance.to_dict()
 job_from_dict = Job.from_dict(job_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

@@ -247,14 +247,15 @@ async def main() -> None:
                 raise AssertionError("Provider ID is missing.")
 
             with open(sample_path, "rb") as f:
-                await client.items.upload(
+                uploaded = await client.items.upload(
                     provider_id,
                     key=f"{test_folder_name}/",
                     file=f,
                     file_name=sample_path.name,
                     mime_type=_mime_type_for_path(sample_path),
                 )
-            uploaded_key = f"{test_folder_name}/{sample_path.name}"
+            uploaded_key = uploaded.key
+            assert uploaded_key, "Upload did not return a file key"
 
             file_info = await client.files.create(provider_id, key=uploaded_key)
             file_id = str(file_info.id.id) if file_info.id else None
@@ -275,6 +276,7 @@ async def main() -> None:
                         "file_id": file_id,
                         "key": uploaded_key,
                         "folder_name": test_folder_name,
+                        "workspace_id": str(client.workspace_id),
                     },
                     indent=2,
                 )

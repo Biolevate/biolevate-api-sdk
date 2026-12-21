@@ -27,7 +27,10 @@ biolevate_client/models/agent_job_inputs.py
 biolevate_client/models/agent_job_outputs.py
 biolevate_client/models/annotation_id.py
 biolevate_client/models/bbox_dto.py
+biolevate_client/models/collection_group_id.py
 biolevate_client/models/collection_id.py
+biolevate_client/models/collection_label.py
+biolevate_client/models/collection_label_id.py
 biolevate_client/models/collection_view_id.py
 biolevate_client/models/confirm_upload_request.py
 biolevate_client/models/create_agent_request.py
@@ -88,13 +91,13 @@ biolevate_client/models/list_items_response.py
 biolevate_client/models/mde_job_inputs.py
 biolevate_client/models/mde_job_outputs.py
 biolevate_client/models/metadata_only_match.py
+biolevate_client/models/metadata_only_ontology.py
 biolevate_client/models/page_data_elise_collection_info.py
 biolevate_client/models/page_data_elise_file_info.py
 biolevate_client/models/page_data_find_similar_api_job_dto.py
 biolevate_client/models/page_data_fs_provider_external.py
 biolevate_client/models/page_data_job.py
 biolevate_client/models/policy_id.py
-biolevate_client/models/policy_id_external.py
 biolevate_client/models/position_bbox_dto.py
 biolevate_client/models/position_cell_dto.py
 biolevate_client/models/position_dto.py
@@ -122,7 +125,10 @@ docs/AgentJobInputs.md
 docs/AgentJobOutputs.md
 docs/AnnotationId.md
 docs/BboxDto.md
+docs/CollectionGroupId.md
 docs/CollectionId.md
+docs/CollectionLabel.md
+docs/CollectionLabelId.md
 docs/CollectionViewId.md
 docs/CollectionsApi.md
 docs/ConfirmUploadRequest.md
@@ -187,6 +193,7 @@ docs/ListItemsResponse.md
 docs/MDEJobInputs.md
 docs/MDEJobOutputs.md
 docs/MetadataOnlyMatch.md
+docs/MetadataOnlyOntology.md
 docs/MultiDimensionalExtractionApi.md
 docs/PageDataEliseCollectionInfo.md
 docs/PageDataEliseFileInfo.md
@@ -194,7 +201,6 @@ docs/PageDataFSProviderExternal.md
 docs/PageDataFindSimilarApiJobDto.md
 docs/PageDataJob.md
 docs/PolicyId.md
-docs/PolicyIdExternal.md
 docs/PositionBboxDto.md
 docs/PositionCellDto.md
 docs/PositionDto.md
@@ -230,7 +236,10 @@ test/test_agent_job_inputs.py
 test/test_agent_job_outputs.py
 test/test_annotation_id.py
 test/test_bbox_dto.py
+test/test_collection_group_id.py
 test/test_collection_id.py
+test/test_collection_label.py
+test/test_collection_label_id.py
 test/test_collection_view_id.py
 test/test_collections_api.py
 test/test_confirm_upload_request.py
@@ -295,6 +304,7 @@ test/test_list_items_response.py
 test/test_mde_job_inputs.py
 test/test_mde_job_outputs.py
 test/test_metadata_only_match.py
+test/test_metadata_only_ontology.py
 test/test_multi_dimensional_extraction_api.py
 test/test_page_data_elise_collection_info.py
 test/test_page_data_elise_file_info.py
@@ -302,7 +312,6 @@ test/test_page_data_find_similar_api_job_dto.py
 test/test_page_data_fs_provider_external.py
 test/test_page_data_job.py
 test/test_policy_id.py
-test/test_policy_id_external.py
 test/test_position_bbox_dto.py
 test/test_position_cell_dto.py
 test/test_position_dto.py

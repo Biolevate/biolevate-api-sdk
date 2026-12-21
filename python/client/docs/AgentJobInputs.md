@@ -5,13 +5,13 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message** | **str** |  | [optional] 
-**messages** | [**List[AgentInput]**](AgentInput.md) |  | [optional] 
-**files** | [**FilesInput**](FilesInput.md) |  | [optional] 
-**output_model_schema** | **object** |  | [optional] 
-**completion_config** | [**AgentCompletionConfig**](AgentCompletionConfig.md) |  | [optional] 
-**max_iterations** | **int** |  | [optional] 
-**conversation_id** | **UUID** |  | [optional] 
+**completion_config** | [**AgentCompletionConfig**](AgentCompletionConfig.md) |  | [optional]
+**conversation_id** | **UUID** |  | [optional]
+**files** | [**FilesInput**](FilesInput.md) |  | [optional]
+**max_iterations** | **int** |  | [optional]
+**message** | **str** |  | [optional]
+**messages** | [**List[AgentInput]**](AgentInput.md) |  | [optional]
+**output_model_schema** | **object** |  | [optional]
 
 ## Example
 
@@ -31,5 +31,3 @@ agent_job_inputs_dict = agent_job_inputs_instance.to_dict()
 agent_job_inputs_from_dict = AgentJobInputs.from_dict(agent_job_inputs_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

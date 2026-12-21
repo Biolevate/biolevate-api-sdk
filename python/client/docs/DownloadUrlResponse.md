@@ -6,8 +6,8 @@ Download URL response
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**url** | **str** | URL to download the file | [optional] 
-**expires_in_seconds** | **int** | Time in seconds until the URL expires | [optional] 
+**expires_in_seconds** | **int** | Time in seconds until the URL expires | [optional]
+**url** | **str** | URL to download the file | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ download_url_response_dict = download_url_response_instance.to_dict()
 download_url_response_from_dict = DownloadUrlResponse.from_dict(download_url_response_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

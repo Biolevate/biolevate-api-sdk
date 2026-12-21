@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**host** | **str** |  | 
-**port** | **int** |  | 
-**username** | **str** |  | 
-**root_path** | **str** |  | [optional] 
-**allow_unknown_hosts** | **bool** |  | [optional] 
-**timeout_ms** | **int** |  | [optional] 
+**allow_unknown_hosts** | **bool** |  | [optional]
+**host** | **str** |  |
+**port** | **int** |  |
+**root_path** | **str** |  | [optional]
+**timeout_ms** | **int** |  | [optional]
+**username** | **str** |  |
 
 ## Example
 
@@ -30,5 +30,3 @@ fs_provider_sftp_config_external_dict = fs_provider_sftp_config_external_instanc
 fs_provider_sftp_config_external_from_dict = FSProviderSFTPConfigExternal.from_dict(fs_provider_sftp_config_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**meta_id** | **UUID** |  | [optional] 
-**meta** | **str** |  | [optional] 
-**var_schema** | [**EliseEntitySchemaInput**](EliseEntitySchemaInput.md) |  | [optional] 
-**rows** | [**List[EliseEntityRowResult]**](EliseEntityRowResult.md) |  | [optional] 
-**explanation** | **str** |  | [optional] 
-**reference_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional] 
+**explanation** | **str** |  | [optional]
+**meta** | **str** |  | [optional]
+**meta_id** | **UUID** |  | [optional]
+**reference_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional]
+**rows** | [**List[EliseEntityRowResult]**](EliseEntityRowResult.md) |  | [optional]
+**var_schema** | [**EliseEntitySchemaInput**](EliseEntitySchemaInput.md) |  | [optional]
 
 ## Example
 
@@ -30,5 +30,3 @@ elise_entity_extraction_result_dict = elise_entity_extraction_result_instance.to
 elise_entity_extraction_result_from_dict = EliseEntityExtractionResult.from_dict(elise_entity_extraction_result_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

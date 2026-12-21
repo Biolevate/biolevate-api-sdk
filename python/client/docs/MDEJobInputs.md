@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **files** | [**FilesInput**](FilesInput.md) |  | [optional]
+**prompt** | **str** |  | [optional]
 **var_schema** | [**EliseEntitySchemaInput**](EliseEntitySchemaInput.md) |  | [optional]
-**prompt** | **str** | Natural-language extraction instructions submitted with the job. | [optional]
 
 ## Example
 

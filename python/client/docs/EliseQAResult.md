@@ -5,15 +5,15 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**explanation** | **str** |  | [optional] 
-**sourced_content** | **str** |  | [optional] 
-**reference_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional] 
-**question** | **str** |  | [optional] 
-**expected_answer** | **str** |  | [optional] 
-**validity_explaination** | **str** |  | [optional] 
-**input_question_ids** | **List[str]** |  | [optional] 
-**answer_validity** | **float** |  | [optional] 
-**raw_value** | **str** |  | [optional] 
+**answer_validity** | **float** |  | [optional]
+**expected_answer** | **str** |  | [optional]
+**explanation** | **str** |  | [optional]
+**input_question_ids** | **List[str]** |  | [optional]
+**question** | **str** |  | [optional]
+**raw_value** | **str** |  | [optional]
+**reference_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional]
+**sourced_content** | **str** |  | [optional]
+**validity_explaination** | **str** |  | [optional]
 
 ## Example
 
@@ -33,5 +33,3 @@ elise_qa_result_dict = elise_qa_result_instance.to_dict()
 elise_qa_result_from_dict = EliseQAResult.from_dict(elise_qa_result_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

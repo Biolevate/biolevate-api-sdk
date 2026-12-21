@@ -6,8 +6,8 @@ Paginated list of provider items
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**items** | [**List[ProviderItem]**](ProviderItem.md) | List of items (files and folders) | [optional] 
-**next_cursor** | **str** | Cursor for next page, null if no more pages | [optional] 
+**items** | [**List[ProviderItem]**](ProviderItem.md) | List of items (files and folders) | [optional]
+**next_cursor** | **str** | Cursor for next page, null if no more pages | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ list_items_response_dict = list_items_response_instance.to_dict()
 list_items_response_from_dict = ListItemsResponse.from_dict(list_items_response_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

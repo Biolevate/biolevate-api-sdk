@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**files** | [**FilesInput**](FilesInput.md) |  | [optional] 
-**metas** | [**List[EliseMetaInput]**](EliseMetaInput.md) |  | [optional] 
+**files** | [**FilesInput**](FilesInput.md) |  | [optional]
+**metas** | [**List[EliseMetaInput]**](EliseMetaInput.md) |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ extract_job_inputs_dict = extract_job_inputs_instance.to_dict()
 extract_job_inputs_from_dict = ExtractJobInputs.from_dict(extract_job_inputs_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

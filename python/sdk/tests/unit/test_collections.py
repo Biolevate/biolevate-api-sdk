@@ -16,27 +16,28 @@ class TestCollectionsList:
     async def test_returns_page_of_collections(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         collection_page_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections").mock(return_value=Response(200, json=collection_page_payload))
+        respx.get(f"{workspace_url}/collections").mock(return_value=Response(200, json=collection_page_payload))
 
         page = await client.collections.list()
 
         assert page.total_elements == 1
         assert len(page.data) == 1
         assert page.data[0].name == "Quarterly Reports"
+        assert page.data[0].workspace_id == client.workspace_id
+        assert page.data[0].labels[0].name == "Research"
+        assert page.data[0].labels[0].workspace_id == client.workspace_id
 
     @respx.mock
     async def test_sends_pagination_params(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         collection_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/collections").mock(
-            return_value=Response(200, json=collection_page_payload)
-        )
+        route = respx.get(f"{workspace_url}/collections").mock(return_value=Response(200, json=collection_page_payload))
 
         await client.collections.list(page=1, page_size=10, sort_order="desc")
 
@@ -49,12 +50,10 @@ class TestCollectionsList:
     async def test_sends_query_param(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         collection_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/collections").mock(
-            return_value=Response(200, json=collection_page_payload)
-        )
+        route = respx.get(f"{workspace_url}/collections").mock(return_value=Response(200, json=collection_page_payload))
 
         await client.collections.list(query="quarterly")
 
@@ -64,9 +63,9 @@ class TestCollectionsList:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/collections").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.list()
@@ -75,9 +74,9 @@ class TestCollectionsList:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/collections").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.collections.list()
@@ -89,10 +88,10 @@ class TestCollectionsCreate:
     async def test_creates_collection(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         collection_payload: dict,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections").mock(return_value=Response(201, json=collection_payload))
+        respx.post(f"{workspace_url}/collections").mock(return_value=Response(201, json=collection_payload))
 
         collection = await client.collections.create(name="Quarterly Reports", description="All quarterly reports")
 
@@ -102,10 +101,10 @@ class TestCollectionsCreate:
     async def test_creates_collection_without_description(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         collection_payload: dict,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections").mock(return_value=Response(201, json=collection_payload))
+        respx.post(f"{workspace_url}/collections").mock(return_value=Response(201, json=collection_payload))
 
         collection = await client.collections.create(name="Quarterly Reports")
 
@@ -115,9 +114,9 @@ class TestCollectionsCreate:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections").mock(return_value=Response(401))
+        respx.post(f"{workspace_url}/collections").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.create(name="New")
@@ -126,9 +125,9 @@ class TestCollectionsCreate:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/collections").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.collections.create(name="New")
@@ -142,10 +141,10 @@ class TestCollectionsGet:
     async def test_returns_collection_by_id(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         collection_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}").mock(
             return_value=Response(200, json=collection_payload)
         )
 
@@ -157,9 +156,9 @@ class TestCollectionsGet:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -170,9 +169,9 @@ class TestCollectionsGet:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.get(COLLECTION_ID)
@@ -181,9 +180,9 @@ class TestCollectionsGet:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.collections.get(COLLECTION_ID)
@@ -192,9 +191,9 @@ class TestCollectionsGet:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.collections.get(COLLECTION_ID)
@@ -208,11 +207,11 @@ class TestCollectionsUpdate:
     async def test_updates_collection(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         collection_payload: dict,
     ) -> None:
         updated = {**collection_payload, "name": "Updated Reports"}
-        respx.patch(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(200, json=updated))
+        respx.patch(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(200, json=updated))
 
         collection = await client.collections.update(COLLECTION_ID, name="Updated Reports")
 
@@ -222,9 +221,9 @@ class TestCollectionsUpdate:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.patch(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(
+        respx.patch(f"{workspace_url}/collections/{COLLECTION_ID}").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -235,9 +234,9 @@ class TestCollectionsUpdate:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.patch(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(401))
+        respx.patch(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.update(COLLECTION_ID, name="New Name")
@@ -246,9 +245,9 @@ class TestCollectionsUpdate:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.patch(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(403))
+        respx.patch(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.collections.update(COLLECTION_ID, name="New Name")
@@ -257,9 +256,9 @@ class TestCollectionsUpdate:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.patch(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(500))
+        respx.patch(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.collections.update(COLLECTION_ID, name="New Name")
@@ -273,9 +272,9 @@ class TestCollectionsDelete:
     async def test_deletes_collection(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        route = respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(204))
+        route = respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(204))
 
         await client.collections.delete(COLLECTION_ID)
 
@@ -285,9 +284,9 @@ class TestCollectionsDelete:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -298,9 +297,9 @@ class TestCollectionsDelete:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(401))
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.delete(COLLECTION_ID)
@@ -309,9 +308,9 @@ class TestCollectionsDelete:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(403))
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.collections.delete(COLLECTION_ID)
@@ -320,9 +319,9 @@ class TestCollectionsDelete:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}").mock(return_value=Response(500))
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.collections.delete(COLLECTION_ID)
@@ -336,10 +335,10 @@ class TestCollectionsListFiles:
     async def test_returns_files_in_collection(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         file_page_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(
             return_value=Response(200, json=file_page_payload)
         )
 
@@ -352,9 +351,9 @@ class TestCollectionsListFiles:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -365,9 +364,9 @@ class TestCollectionsListFiles:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.list_files(COLLECTION_ID)
@@ -376,9 +375,9 @@ class TestCollectionsListFiles:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.collections.list_files(COLLECTION_ID)
@@ -387,9 +386,9 @@ class TestCollectionsListFiles:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.collections.list_files(COLLECTION_ID)
@@ -403,9 +402,9 @@ class TestCollectionsAddFile:
     async def test_adds_file_to_collection(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        route = respx.post(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(return_value=Response(204))
+        route = respx.post(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(return_value=Response(204))
 
         await client.collections.add_file(COLLECTION_ID, FILE_ID)
 
@@ -415,9 +414,9 @@ class TestCollectionsAddFile:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(
+        respx.post(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -428,9 +427,9 @@ class TestCollectionsAddFile:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(return_value=Response(401))
+        respx.post(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.add_file(COLLECTION_ID, FILE_ID)
@@ -439,9 +438,9 @@ class TestCollectionsAddFile:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(return_value=Response(403))
+        respx.post(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.collections.add_file(COLLECTION_ID, FILE_ID)
@@ -450,9 +449,9 @@ class TestCollectionsAddFile:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/collections/{COLLECTION_ID}/files").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/collections/{COLLECTION_ID}/files").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.collections.add_file(COLLECTION_ID, FILE_ID)
@@ -466,9 +465,9 @@ class TestCollectionsRemoveFile:
     async def test_removes_file_from_collection(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        route = respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(
+        route = respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(
             return_value=Response(204)
         )
 
@@ -480,9 +479,9 @@ class TestCollectionsRemoveFile:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -493,11 +492,9 @@ class TestCollectionsRemoveFile:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(
-            return_value=Response(401)
-        )
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.collections.remove_file(COLLECTION_ID, FILE_ID)
@@ -506,11 +503,9 @@ class TestCollectionsRemoveFile:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(
-            return_value=Response(403)
-        )
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.collections.remove_file(COLLECTION_ID, FILE_ID)
@@ -519,11 +514,9 @@ class TestCollectionsRemoveFile:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.delete(f"{base_url}/api/core/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(
-            return_value=Response(500)
-        )
+        respx.delete(f"{workspace_url}/collections/{COLLECTION_ID}/files/{FILE_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.collections.remove_file(COLLECTION_ID, FILE_ID)

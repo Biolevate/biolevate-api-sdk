@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**file_ids** | **List[str]** |  | [optional] 
-**collection_ids** | **List[str]** |  | [optional] 
+**collection_ids** | **List[str]** |  | [optional]
+**file_ids** | **List[str]** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ files_input_dict = files_input_instance.to_dict()
 files_input_from_dict = FilesInput.from_dict(files_input_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

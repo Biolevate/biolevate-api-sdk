@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**entity_extraction** | [**EliseEntityExtractionResult**](EliseEntityExtractionResult.md) |  | [optional] 
+**entity_extraction** | [**EliseEntityExtractionResult**](EliseEntityExtractionResult.md) |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ mde_job_outputs_dict = mde_job_outputs_instance.to_dict()
 mde_job_outputs_from_dict = MDEJobOutputs.from_dict(mde_job_outputs_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

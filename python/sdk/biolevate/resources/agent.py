@@ -28,13 +28,15 @@ class AgentResource:
     structured answer constrained by a JSON Schema.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the agent resource.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     @staticmethod
     def _parse_conversation_id(conversation_id: str | None) -> UUID | None:
@@ -89,6 +91,7 @@ class AgentResource:
 
         try:
             return await api.list_agent_jobs(
+                workspace_id=self._workspace_id,
                 page=page,
                 page_size=page_size,
                 conversation_id=conversation_uuid,
@@ -176,6 +179,7 @@ class AgentResource:
 
         try:
             return await api.create_agent_job(
+                workspace_id=self._workspace_id,
                 create_agent_request=request,
                 idempotency_key=idempotency_key,
             )
@@ -211,7 +215,7 @@ class AgentResource:
         api = AgentApi(self._client)
 
         try:
-            return await api.get_agent_job(job_id=job_id)
+            return await api.get_agent_job(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -246,7 +250,7 @@ class AgentResource:
         api = AgentApi(self._client)
 
         try:
-            return await api.get_agent_job_inputs(job_id=job_id)
+            return await api.get_agent_job_inputs(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -281,7 +285,7 @@ class AgentResource:
         api = AgentApi(self._client)
 
         try:
-            return await api.get_agent_job_outputs(job_id=job_id)
+            return await api.get_agent_job_outputs(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -316,7 +320,7 @@ class AgentResource:
         api = AgentApi(self._client)
 
         try:
-            return await api.get_agent_job_annotations(job_id=job_id)
+            return await api.get_agent_job_annotations(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:

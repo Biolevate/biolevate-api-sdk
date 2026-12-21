@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data_type** | **str** |  | [optional] 
-**multi_valued** | **bool** |  | [optional] 
-**enum_values** | **List[str]** | List of possible values for enum types | [optional] 
-**enum_colors** | **Dict[str, str]** | Map of enum values to their associated colors | [optional] 
-**enum_suggestions_enabled** | **bool** |  | [optional] 
-**rejected_enum_values** | **List[str]** |  | [optional] 
-**date_format** | **str** |  | [optional] 
-**decimal_precision** | **str** |  | [optional] 
+**data_type** | **str** |  | [optional]
+**date_format** | **str** |  | [optional]
+**decimal_precision** | **str** |  | [optional]
+**enum_colors** | **Dict[str, str]** | Map of enum values to their associated colors | [optional]
+**enum_suggestions_enabled** | **bool** |  | [optional]
+**enum_values** | **List[str]** | List of possible values for enum types | [optional]
+**multi_valued** | **bool** |  | [optional]
+**rejected_enum_values** | **List[str]** |  | [optional]
 
 ## Example
 
@@ -32,5 +32,3 @@ expected_answer_type_dto_dict = expected_answer_type_dto_instance.to_dict()
 expected_answer_type_dto_from_dict = ExpectedAnswerTypeDto.from_dict(expected_answer_type_dto_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

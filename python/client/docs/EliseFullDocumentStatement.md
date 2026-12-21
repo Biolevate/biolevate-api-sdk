@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**document_name** | **str** |  | [optional] 
-**document_id** | **str** |  | [optional] 
+**document_id** | **str** |  | [optional]
+**document_name** | **str** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ elise_full_document_statement_dict = elise_full_document_statement_instance.to_d
 elise_full_document_statement_from_dict = EliseFullDocumentStatement.from_dict(elise_full_document_statement_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

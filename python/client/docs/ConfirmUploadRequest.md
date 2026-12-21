@@ -6,7 +6,7 @@ Confirm presigned upload request
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **str** | Full file key (must not end with &#39;/&#39;) | 
+**key** | **str** | Full file key (must not end with &#39;/&#39;) |
 
 ## Example
 
@@ -26,5 +26,3 @@ confirm_upload_request_dict = confirm_upload_request_instance.to_dict()
 confirm_upload_request_from_dict = ConfirmUploadRequest.from_dict(confirm_upload_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

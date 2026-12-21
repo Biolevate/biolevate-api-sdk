@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**meta** | **str** |  | [optional] 
-**answer_type** | [**ExpectedAnswerTypeDto**](ExpectedAnswerTypeDto.md) |  | [optional] 
-**description** | **str** |  | [optional] 
+**answer_type** | [**ExpectedAnswerTypeDto**](ExpectedAnswerTypeDto.md) |  | [optional]
+**description** | **str** |  | [optional]
+**meta** | **str** |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ elise_meta_input_dict = elise_meta_input_instance.to_dict()
 elise_meta_input_from_dict = EliseMetaInput.from_dict(elise_meta_input_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

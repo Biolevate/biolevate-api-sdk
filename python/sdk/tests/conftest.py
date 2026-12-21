@@ -16,8 +16,14 @@ def token() -> str:
 
 
 @pytest.fixture
-def client(base_url: str, token: str) -> BiolevateClient:
-    return BiolevateClient(base_url=base_url, token=token)
+def workspace_id() -> str:
+    return "00000000-0000-0000-0000-000000000001"
+
+
+@pytest.fixture
+async def client(base_url: str, token: str, workspace_id: str):
+    async with BiolevateClient(base_url=base_url, token=token, workspace_id=workspace_id) as client:
+        yield client
 
 
 # ---------------------------------------------------------------------------
@@ -93,8 +99,10 @@ def file_page_payload(file_payload: dict) -> dict:
 
 
 @pytest.fixture
-def collection_payload() -> dict:
+def collection_payload(workspace_id: str) -> dict:
     return {
+        "workspaceId": workspace_id,
+        "labels": [{"workspaceId": workspace_id, "name": "Research", "color": "#113355"}],
         "id": {"id": "c0ffee00-dead-beef-cafe-123456789abc", "entityType": "COLLECTION"},
         "createdTime": 1708123456789,
         "owner": {"id": "user-123"},

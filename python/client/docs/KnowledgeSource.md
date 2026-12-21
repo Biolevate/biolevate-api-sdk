@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**source_id** | **str** |  | [optional] 
-**source_type** | **str** |  | [optional] 
+**source_id** | **str** |  | [optional]
+**source_type** | **str** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ knowledge_source_dict = knowledge_source_instance.to_dict()
 knowledge_source_from_dict = KnowledgeSource.from_dict(knowledge_source_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

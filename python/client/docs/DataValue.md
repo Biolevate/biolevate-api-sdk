@@ -5,16 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**str_value** | **str** |  | [optional] 
-**bool_value** | **bool** |  | [optional] 
-**long_value** | **int** |  | [optional] 
-**double_value** | **float** |  | [optional] 
-**date_value** | **datetime** |  | [optional] 
-**str_list_value** | **List[str]** |  | [optional] 
-**bool_list_value** | **List[bool]** |  | [optional] 
-**long_list_value** | **List[int]** |  | [optional] 
-**double_list_value** | **List[float]** |  | [optional] 
-**date_list_value** | **List[datetime]** |  | [optional] 
+**bool_list_value** | **List[bool]** |  | [optional]
+**bool_value** | **bool** |  | [optional]
+**date_list_value** | **List[datetime]** |  | [optional]
+**date_value** | **datetime** |  | [optional]
+**double_list_value** | **List[float]** |  | [optional]
+**double_value** | **float** |  | [optional]
+**long_list_value** | **List[int]** |  | [optional]
+**long_value** | **int** |  | [optional]
+**str_list_value** | **List[str]** |  | [optional]
+**str_value** | **str** |  | [optional]
 
 ## Example
 
@@ -34,5 +34,3 @@ data_value_dict = data_value_instance.to_dict()
 data_value_from_dict = DataValue.from_dict(data_value_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

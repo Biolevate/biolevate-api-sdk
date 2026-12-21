@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**files** | [**FilesInput**](FilesInput.md) |  | [optional] 
-**questions** | [**List[EliseQuestionInput]**](EliseQuestionInput.md) |  | [optional] 
-**config** | [**JobLaunchConfig**](JobLaunchConfig.md) |  | [optional] 
+**config** | [**JobLaunchConfig**](JobLaunchConfig.md) |  | [optional]
+**files** | [**FilesInput**](FilesInput.md) |  | [optional]
+**questions** | [**List[EliseQuestionInput]**](EliseQuestionInput.md) |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ create_qa_request_dict = create_qa_request_instance.to_dict()
 create_qa_request_from_dict = CreateQARequest.from_dict(create_qa_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

@@ -56,6 +56,10 @@ async def main() -> int:
         return 0
 
     client = create_client(args)
+    if state.get("workspace_id") != str(client.workspace_id):
+        print("Cleanup skipped because the saved workspace is missing or differs from --workspace-id.", file=sys.stderr)
+        return 1
+
     async with client:
         if file_id:
             try:

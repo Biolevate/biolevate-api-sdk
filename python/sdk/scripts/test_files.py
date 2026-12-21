@@ -204,14 +204,15 @@ async def main() -> None:
             async def test_upload_test_file() -> dict[str, Any]:
                 nonlocal uploaded_key
                 with open(test_file_path, "rb") as f:
-                    await client.items.upload(
+                    uploaded = await client.items.upload(
                         provider_id,  # type: ignore[arg-type]
                         key=f"{test_folder_name}/",
                         file=f,
                         file_name=test_file_path.name,
                         mime_type=_mime_type_for_path(test_file_path),
                     )
-                uploaded_key = f"{test_folder_name}/{test_file_path.name}"
+                uploaded_key = uploaded.key
+                assert uploaded_key, "Upload did not return a file key"
                 return {
                     "key": uploaded_key,
                     "folder": test_folder_name,
@@ -336,6 +337,7 @@ async def main() -> None:
                             "file_id": fid,
                             "key": uploaded_key,
                             "folder_name": test_folder_name,
+                            "workspace_id": str(client.workspace_id),
                         },
                         indent=2,
                     )

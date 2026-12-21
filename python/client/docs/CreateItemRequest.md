@@ -6,7 +6,7 @@ Create folder request. Key must end with '/' to indicate a folder.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **str** | Full folder key ending with &#39;/&#39; | 
+**key** | **str** | Full folder key ending with &#39;/&#39; |
 
 ## Example
 
@@ -26,5 +26,3 @@ create_item_request_dict = create_item_request_instance.to_dict()
 create_item_request_from_dict = CreateItemRequest.from_dict(create_item_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

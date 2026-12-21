@@ -3,11 +3,17 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from biolevate.exceptions import APIError, AuthenticationError, NotFoundError
 
 if TYPE_CHECKING:
-    from biolevate.models import FindSimilarJob, FindSimilarJobPage, SearchSources, SourceIdentifiers
+    from biolevate.models import (
+        FindSimilarJob,
+        FindSimilarJobPage,
+        SearchSources,
+        SourceIdentifiers,
+    )
     from biolevate_client import ApiClient
 
 
@@ -18,13 +24,15 @@ class FindSimilarResource:
     bibliographic search results.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the find-similar resource.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     async def list_jobs(
         self,
@@ -59,6 +67,7 @@ class FindSimilarResource:
 
         try:
             return await api.list_jobs(
+                workspace_id=self._workspace_id,
                 page=page,
                 page_size=page_size,
                 sort_property=sort_by,
@@ -103,7 +112,7 @@ class FindSimilarResource:
         request = search_sources or SearchSources(sourceIdentifiers=source_identifiers)
 
         try:
-            return await api.create_job(search_sources=request)
+            return await api.create_job(workspace_id=self._workspace_id, search_sources=request)
         except UnauthorizedException as e:
             raise AuthenticationError("Authentication failed") from e
         except ForbiddenException as e:
@@ -136,7 +145,7 @@ class FindSimilarResource:
         api = FindSimilarFilesApi(self._client)
 
         try:
-            return await api.get_job(job_id=job_id)
+            return await api.get_job(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:

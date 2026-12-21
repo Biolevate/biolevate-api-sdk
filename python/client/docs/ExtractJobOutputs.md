@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**results** | [**List[EliseMetaResult]**](EliseMetaResult.md) |  | [optional] 
+**results** | [**List[EliseMetaResult]**](EliseMetaResult.md) |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ extract_job_outputs_dict = extract_job_outputs_instance.to_dict()
 extract_job_outputs_from_dict = ExtractJobOutputs.from_dict(extract_job_outputs_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

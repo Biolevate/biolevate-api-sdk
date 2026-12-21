@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**search_result_id** | **str** |  | [optional] 
-**ontologies** | [**List[EliseOntology]**](EliseOntology.md) |  | [optional] 
+**ontologies** | [**List[MetadataOnlyOntology]**](MetadataOnlyOntology.md) |  | [optional]
+**search_result_id** | **str** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ metadata_only_match_dict = metadata_only_match_instance.to_dict()
 metadata_only_match_from_dict = MetadataOnlyMatch.from_dict(metadata_only_match_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

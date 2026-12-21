@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**answer** | **object** |  | [optional] 
-**explanation** | **str** |  | [optional] 
-**reference_ids** | **List[UUID]** |  | [optional] 
+**answer** | **object** |  | [optional]
+**explanation** | **str** |  | [optional]
+**reference_ids** | **List[UUID]** |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ agent_job_outputs_dict = agent_job_outputs_instance.to_dict()
 agent_job_outputs_from_dict = AgentJobOutputs.from_dict(agent_job_outputs_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

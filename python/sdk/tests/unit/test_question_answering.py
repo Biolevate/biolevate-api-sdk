@@ -20,10 +20,10 @@ class TestQAListJobs:
     async def test_returns_page_of_jobs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_page_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(200, json=job_page_payload))
+        respx.get(f"{workspace_url}/qa/jobs").mock(return_value=Response(200, json=job_page_payload))
 
         page = await client.qa.list_jobs()
 
@@ -34,10 +34,10 @@ class TestQAListJobs:
     async def test_sends_pagination_params(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(200, json=job_page_payload))
+        route = respx.get(f"{workspace_url}/qa/jobs").mock(return_value=Response(200, json=job_page_payload))
 
         await client.qa.list_jobs(page=2, page_size=5)
 
@@ -49,9 +49,9 @@ class TestQAListJobs:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/qa/jobs").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.qa.list_jobs()
@@ -60,9 +60,9 @@ class TestQAListJobs:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/qa/jobs").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.qa.list_jobs()
@@ -74,12 +74,12 @@ class TestQACreateJob:
     async def test_creates_job_with_file_ids(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
         from biolevate_client.models import EliseQuestionInput
 
-        respx.post(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(200, json=job_payload))
+        respx.post(f"{workspace_url}/qa/jobs").mock(return_value=Response(200, json=job_payload))
 
         question = EliseQuestionInput.model_validate(_question_input())
         job = await client.qa.create_job(questions=[question], file_ids=[FILE_ID])
@@ -90,12 +90,12 @@ class TestQACreateJob:
     async def test_creates_job_with_collection_ids(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
         from biolevate_client.models import EliseQuestionInput
 
-        respx.post(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(200, json=job_payload))
+        respx.post(f"{workspace_url}/qa/jobs").mock(return_value=Response(200, json=job_payload))
 
         question = EliseQuestionInput.model_validate(_question_input())
         job = await client.qa.create_job(questions=[question], collection_ids=["c0ffee00-dead-beef-cafe-123456789abc"])
@@ -106,7 +106,7 @@ class TestQACreateJob:
     async def test_forwards_job_launch_config(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
         import json
@@ -114,7 +114,7 @@ class TestQACreateJob:
         from biolevate import JobLaunchConfig
         from biolevate_client.models import EliseQuestionInput
 
-        route = respx.post(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(200, json=job_payload))
+        route = respx.post(f"{workspace_url}/qa/jobs").mock(return_value=Response(200, json=job_payload))
 
         question = EliseQuestionInput.model_validate(_question_input())
         await client.qa.create_job(
@@ -130,14 +130,14 @@ class TestQACreateJob:
     async def test_omits_config_when_not_provided(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
         import json
 
         from biolevate_client.models import EliseQuestionInput
 
-        route = respx.post(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(200, json=job_payload))
+        route = respx.post(f"{workspace_url}/qa/jobs").mock(return_value=Response(200, json=job_payload))
 
         question = EliseQuestionInput.model_validate(_question_input())
         await client.qa.create_job(questions=[question], file_ids=[FILE_ID])
@@ -149,11 +149,11 @@ class TestQACreateJob:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         from biolevate_client.models import EliseQuestionInput
 
-        respx.post(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(401))
+        respx.post(f"{workspace_url}/qa/jobs").mock(return_value=Response(401))
 
         question = EliseQuestionInput.model_validate(_question_input())
         with pytest.raises(AuthenticationError):
@@ -163,11 +163,11 @@ class TestQACreateJob:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         from biolevate_client.models import EliseQuestionInput
 
-        respx.post(f"{base_url}/api/core/qa/jobs").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/qa/jobs").mock(return_value=Response(500))
 
         question = EliseQuestionInput.model_validate(_question_input())
         with pytest.raises(APIError) as exc_info:
@@ -182,10 +182,10 @@ class TestQAGetJob:
     async def test_returns_job_by_id(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}").mock(return_value=Response(200, json=job_payload))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}").mock(return_value=Response(200, json=job_payload))
 
         job = await client.qa.get_job(JOB_ID)
 
@@ -196,9 +196,9 @@ class TestQAGetJob:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}").mock(return_value=Response(404, json={"error": "Not found"}))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}").mock(return_value=Response(404, json={"error": "Not found"}))
 
         with pytest.raises(NotFoundError, match="not found"):
             await client.qa.get_job(JOB_ID)
@@ -207,9 +207,9 @@ class TestQAGetJob:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job(JOB_ID)
@@ -218,9 +218,9 @@ class TestQAGetJob:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job(JOB_ID)
@@ -229,9 +229,9 @@ class TestQAGetJob:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.qa.get_job(JOB_ID)
@@ -245,10 +245,10 @@ class TestQAGetJobInputs:
     async def test_returns_job_inputs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         qa_job_inputs_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/inputs").mock(
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/inputs").mock(
             return_value=Response(200, json=qa_job_inputs_payload)
         )
 
@@ -261,9 +261,9 @@ class TestQAGetJobInputs:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/inputs").mock(
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/inputs").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -274,9 +274,9 @@ class TestQAGetJobInputs:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/inputs").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/inputs").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job_inputs(JOB_ID)
@@ -285,9 +285,9 @@ class TestQAGetJobInputs:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/inputs").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/inputs").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job_inputs(JOB_ID)
@@ -296,9 +296,9 @@ class TestQAGetJobInputs:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/inputs").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/inputs").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.qa.get_job_inputs(JOB_ID)
@@ -312,10 +312,10 @@ class TestQAGetJobOutputs:
     async def test_returns_job_outputs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         qa_job_outputs_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/results").mock(
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/results").mock(
             return_value=Response(200, json=qa_job_outputs_payload)
         )
 
@@ -328,9 +328,9 @@ class TestQAGetJobOutputs:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/results").mock(
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/results").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -341,9 +341,9 @@ class TestQAGetJobOutputs:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/results").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/results").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job_outputs(JOB_ID)
@@ -352,9 +352,9 @@ class TestQAGetJobOutputs:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/results").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/results").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job_outputs(JOB_ID)
@@ -363,9 +363,9 @@ class TestQAGetJobOutputs:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/results").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/results").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.qa.get_job_outputs(JOB_ID)
@@ -379,10 +379,10 @@ class TestQAGetJobAnnotations:
     async def test_returns_list_of_annotations(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         annotation_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/annotations").mock(
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/annotations").mock(
             return_value=Response(200, json=[annotation_payload])
         )
 
@@ -396,9 +396,9 @@ class TestQAGetJobAnnotations:
     async def test_returns_empty_list(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(200, json=[]))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(200, json=[]))
 
         annotations = await client.qa.get_job_annotations(JOB_ID)
 
@@ -408,9 +408,9 @@ class TestQAGetJobAnnotations:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/annotations").mock(
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/annotations").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -421,9 +421,9 @@ class TestQAGetJobAnnotations:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job_annotations(JOB_ID)
@@ -432,9 +432,9 @@ class TestQAGetJobAnnotations:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.qa.get_job_annotations(JOB_ID)
@@ -443,9 +443,9 @@ class TestQAGetJobAnnotations:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/qa/jobs/{JOB_ID}/annotations").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.qa.get_job_annotations(JOB_ID)

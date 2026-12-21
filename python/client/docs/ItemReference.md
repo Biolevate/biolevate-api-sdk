@@ -6,7 +6,7 @@ Reference to an item. Use trailing slash for folders (e.g., 'folder/' or 'path/t
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **str** | Full item key. Files: &#39;path/to/file.pdf&#39;, Folders: &#39;path/to/folder/&#39; | 
+**key** | **str** | Full item key. Files: &#39;path/to/file.pdf&#39;, Folders: &#39;path/to/folder/&#39; |
 
 ## Example
 
@@ -26,5 +26,3 @@ item_reference_dict = item_reference_instance.to_dict()
 item_reference_from_dict = ItemReference.from_dict(item_reference_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

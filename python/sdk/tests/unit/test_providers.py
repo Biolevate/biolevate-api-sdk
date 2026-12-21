@@ -13,10 +13,10 @@ class TestProvidersList:
     async def test_returns_page_of_providers(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         provider_page_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/providers").mock(return_value=Response(200, json=provider_page_payload))
+        respx.get(f"{workspace_url}/providers").mock(return_value=Response(200, json=provider_page_payload))
 
         page = await client.providers.list()
 
@@ -29,10 +29,10 @@ class TestProvidersList:
     async def test_empty_page(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         payload = {"data": [], "totalPages": 0, "totalElements": 0, "hasNext": False}
-        respx.get(f"{base_url}/api/core/providers").mock(return_value=Response(200, json=payload))
+        respx.get(f"{workspace_url}/providers").mock(return_value=Response(200, json=payload))
 
         page = await client.providers.list()
 
@@ -43,10 +43,10 @@ class TestProvidersList:
     async def test_sends_pagination_params(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         provider_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/providers").mock(return_value=Response(200, json=provider_page_payload))
+        route = respx.get(f"{workspace_url}/providers").mock(return_value=Response(200, json=provider_page_payload))
 
         await client.providers.list(page=2, page_size=5, sort_order="desc")
 
@@ -59,10 +59,10 @@ class TestProvidersList:
     async def test_sends_sort_by_param(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         provider_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/providers").mock(return_value=Response(200, json=provider_page_payload))
+        route = respx.get(f"{workspace_url}/providers").mock(return_value=Response(200, json=provider_page_payload))
 
         await client.providers.list(sort_by="name")
 
@@ -72,10 +72,10 @@ class TestProvidersList:
     async def test_sends_query_param(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         provider_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/providers").mock(return_value=Response(200, json=provider_page_payload))
+        route = respx.get(f"{workspace_url}/providers").mock(return_value=Response(200, json=provider_page_payload))
 
         await client.providers.list(query="s3")
 
@@ -85,9 +85,9 @@ class TestProvidersList:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/providers").mock(return_value=Response(401, json={"error": "Unauthorized"}))
+        respx.get(f"{workspace_url}/providers").mock(return_value=Response(401, json={"error": "Unauthorized"}))
 
         with pytest.raises(AuthenticationError, match="Authentication failed"):
             await client.providers.list()
@@ -96,9 +96,9 @@ class TestProvidersList:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/providers").mock(return_value=Response(403, json={"error": "Forbidden"}))
+        respx.get(f"{workspace_url}/providers").mock(return_value=Response(403, json={"error": "Forbidden"}))
 
         with pytest.raises(AuthenticationError, match="Access denied"):
             await client.providers.list()
@@ -107,9 +107,9 @@ class TestProvidersList:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/providers").mock(
+        respx.get(f"{workspace_url}/providers").mock(
             return_value=Response(500, json={"error": "Internal Server Error"})
         )
 
@@ -125,13 +125,11 @@ class TestProvidersGet:
     async def test_returns_provider_by_id(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         provider_payload: dict,
     ) -> None:
         provider_id = "550e8400-e29b-41d4-a716-446655440000"
-        respx.get(f"{base_url}/api/core/providers/{provider_id}").mock(
-            return_value=Response(200, json=provider_payload)
-        )
+        respx.get(f"{workspace_url}/providers/{provider_id}").mock(return_value=Response(200, json=provider_payload))
 
         provider = await client.providers.get(provider_id)
 
@@ -142,10 +140,10 @@ class TestProvidersGet:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         provider_id = "does-not-exist"
-        respx.get(f"{base_url}/api/core/providers/{provider_id}").mock(
+        respx.get(f"{workspace_url}/providers/{provider_id}").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -156,10 +154,10 @@ class TestProvidersGet:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         provider_id = "550e8400-e29b-41d4-a716-446655440000"
-        respx.get(f"{base_url}/api/core/providers/{provider_id}").mock(
+        respx.get(f"{workspace_url}/providers/{provider_id}").mock(
             return_value=Response(401, json={"error": "Unauthorized"})
         )
 
@@ -170,10 +168,10 @@ class TestProvidersGet:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         provider_id = "550e8400-e29b-41d4-a716-446655440000"
-        respx.get(f"{base_url}/api/core/providers/{provider_id}").mock(
+        respx.get(f"{workspace_url}/providers/{provider_id}").mock(
             return_value=Response(403, json={"error": "Forbidden"})
         )
 
@@ -184,10 +182,10 @@ class TestProvidersGet:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         provider_id = "550e8400-e29b-41d4-a716-446655440000"
-        respx.get(f"{base_url}/api/core/providers/{provider_id}").mock(
+        respx.get(f"{workspace_url}/providers/{provider_id}").mock(
             return_value=Response(500, json={"error": "Internal Server Error"})
         )
 

@@ -6,8 +6,8 @@ Request to create EliseFile from provider item
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**provider_id** | **str** | Source provider ID | 
-**key** | **str** | Full file key (must not end with &#39;/&#39;) | 
+**key** | **str** | Full file key (must not end with &#39;/&#39;) |
+**provider_id** | **str** | Source provider ID |
 
 ## Example
 
@@ -27,5 +27,3 @@ create_file_request_dict = create_file_request_instance.to_dict()
 create_file_request_from_dict = CreateFileRequest.from_dict(create_file_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

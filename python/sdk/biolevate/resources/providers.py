@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from biolevate.exceptions import APIError, AuthenticationError, NotFoundError
 
@@ -17,13 +18,15 @@ class ProvidersResource:
     Provides methods to list and retrieve storage providers.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the providers resource.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     async def list(
         self,
@@ -60,6 +63,7 @@ class ProvidersResource:
 
         try:
             return await api.list_providers(
+                workspace_id=self._workspace_id,
                 page=page,
                 page_size=page_size,
                 sort_by=sort_by,
@@ -98,7 +102,7 @@ class ProvidersResource:
         api = ProvidersApi(self._client)
 
         try:
-            return await api.get_provider(id=provider_id)
+            return await api.get_provider(workspace_id=self._workspace_id, id=provider_id)
         except NotFoundException as e:
             raise NotFoundError(f"Provider '{provider_id}' not found") from e
         except UnauthorizedException as e:

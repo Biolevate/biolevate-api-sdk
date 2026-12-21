@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**source** | [**SourceIdentifiers**](SourceIdentifiers.md) |  | [optional] 
-**files** | [**List[FileMatch]**](FileMatch.md) |  | [optional] 
-**metadata_only** | [**List[MetadataOnlyMatch]**](MetadataOnlyMatch.md) |  | [optional] 
+**files** | [**List[FileMatch]**](FileMatch.md) |  | [optional]
+**metadata_only** | [**List[MetadataOnlyMatch]**](MetadataOnlyMatch.md) |  | [optional]
+**source** | [**SourceIdentifiers**](SourceIdentifiers.md) |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ source_matches_dict = source_matches_instance.to_dict()
 source_matches_from_dict = SourceMatches.from_dict(source_matches_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

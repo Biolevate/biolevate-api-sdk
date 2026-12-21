@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ user_id_external_dict = user_id_external_instance.to_dict()
 user_id_external_from_dict = UserIdExternal.from_dict(user_id_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

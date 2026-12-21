@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**line_number** | **int** |  | [optional] 
-**column_index_start** | **int** |  | [optional] 
-**column_index_stop** | **int** |  | [optional] 
+**column_index_start** | **int** |  | [optional]
+**column_index_stop** | **int** |  | [optional]
+**line_number** | **int** |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ position_line_dto_dict = position_line_dto_instance.to_dict()
 position_line_dto_from_dict = PositionLineDto.from_dict(position_line_dto_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

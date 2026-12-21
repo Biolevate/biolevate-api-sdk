@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**List[FindSimilarApiJobDto]**](FindSimilarApiJobDto.md) |  | [optional] 
-**total_pages** | **int** |  | [optional] 
-**total_elements** | **int** |  | [optional] 
-**has_next** | **bool** |  | [optional] 
+**data** | [**List[FindSimilarApiJobDto]**](FindSimilarApiJobDto.md) |  | [optional]
+**has_next** | **bool** |  | [optional]
+**total_elements** | **int** |  | [optional]
+**total_pages** | **int** |  | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ page_data_find_similar_api_job_dto_dict = page_data_find_similar_api_job_dto_ins
 page_data_find_similar_api_job_dto_from_dict = PageDataFindSimilarApiJobDto.from_dict(page_data_find_similar_api_job_dto_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

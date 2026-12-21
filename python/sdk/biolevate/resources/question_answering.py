@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from biolevate.exceptions import APIError, AuthenticationError, NotFoundError
 
@@ -25,13 +26,15 @@ class QuestionAnsweringResource:
     answer questions based on indexed files.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the question answering resource.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     async def list_jobs(
         self,
@@ -66,6 +69,7 @@ class QuestionAnsweringResource:
 
         try:
             return await api.list_qa_jobs(
+                workspace_id=self._workspace_id,
                 page=page,
                 page_size=page_size,
                 sort_property=sort_by,
@@ -121,6 +125,7 @@ class QuestionAnsweringResource:
 
         try:
             return await api.create_qa_job(
+                workspace_id=self._workspace_id,
                 create_qa_request=CreateQARequest(
                     files=FilesInput(
                         fileIds=file_ids,
@@ -128,7 +133,7 @@ class QuestionAnsweringResource:
                     ),
                     questions=questions,
                     config=config,
-                )
+                ),
             )
         except UnauthorizedException as e:
             raise AuthenticationError("Authentication failed") from e
@@ -162,7 +167,7 @@ class QuestionAnsweringResource:
         api = QuestionAnsweringApi(self._client)
 
         try:
-            return await api.get_qa_job(job_id=job_id)
+            return await api.get_qa_job(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -197,7 +202,7 @@ class QuestionAnsweringResource:
         api = QuestionAnsweringApi(self._client)
 
         try:
-            return await api.get_qa_job_inputs(job_id=job_id)
+            return await api.get_qa_job_inputs(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -232,7 +237,7 @@ class QuestionAnsweringResource:
         api = QuestionAnsweringApi(self._client)
 
         try:
-            return await api.get_qa_job_outputs(job_id=job_id)
+            return await api.get_qa_job_outputs(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -267,7 +272,7 @@ class QuestionAnsweringResource:
         api = QuestionAnsweringApi(self._client)
 
         try:
-            return await api.get_qa_job_annotations(job_id=job_id)
+            return await api.get_qa_job_annotations(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:

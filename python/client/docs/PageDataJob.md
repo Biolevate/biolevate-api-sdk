@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**List[Job]**](Job.md) |  | [optional] 
-**total_pages** | **int** |  | [optional] 
-**total_elements** | **int** |  | [optional] 
-**has_next** | **bool** |  | [optional] 
+**data** | [**List[Job]**](Job.md) |  | [optional]
+**has_next** | **bool** |  | [optional]
+**total_elements** | **int** |  | [optional]
+**total_pages** | **int** |  | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ page_data_job_dict = page_data_job_instance.to_dict()
 page_data_job_from_dict = PageDataJob.from_dict(page_data_job_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

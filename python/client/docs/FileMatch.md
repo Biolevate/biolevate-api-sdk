@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**file_id** | **str** |  | [optional] 
-**provider_id** | **str** |  | [optional] 
-**path** | **str** |  | [optional] 
-**name** | **str** |  | [optional] 
-**checksum** | **str** |  | [optional] 
-**ontologies** | [**List[EliseOntology]**](EliseOntology.md) |  | [optional] 
+**checksum** | **str** |  | [optional]
+**file_id** | **str** |  | [optional]
+**name** | **str** |  | [optional]
+**ontologies** | [**List[EliseOntology]**](EliseOntology.md) |  | [optional]
+**path** | **str** |  | [optional]
+**provider_id** | **str** |  | [optional]
 
 ## Example
 
@@ -30,5 +30,3 @@ file_match_dict = file_match_instance.to_dict()
 file_match_from_dict = FileMatch.from_dict(file_match_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

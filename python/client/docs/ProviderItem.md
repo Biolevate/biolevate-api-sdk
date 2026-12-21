@@ -6,13 +6,13 @@ Provider item (file or folder)
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**provider_id** | **str** | Provider ID | [optional] 
-**key** | **str** | Full item key. Files: &#39;path/to/file.pdf&#39;, Folders: &#39;path/to/folder/&#39; | [optional] 
-**type** | **str** | Item type | [optional] 
-**size** | **int** | File size in bytes (null for folders) | [optional] 
-**extension** | **str** | File extension (null for folders) | [optional] 
-**media_type** | **str** | Media type (null for folders) | [optional] 
-**last_modified** | **int** | Last modified timestamp in milliseconds | [optional] 
+**extension** | **str** | File extension (null for folders) | [optional]
+**key** | **str** | Full item key. Files: &#39;path/to/file.pdf&#39;, Folders: &#39;path/to/folder/&#39; | [optional]
+**last_modified** | **int** | Last modified timestamp in milliseconds | [optional]
+**media_type** | **str** | Media type (null for folders) | [optional]
+**provider_id** | **str** | Provider ID | [optional]
+**size** | **int** | File size in bytes (null for folders) | [optional]
+**type** | **str** | Item type | [optional]
 
 ## Example
 
@@ -32,5 +32,3 @@ provider_item_dict = provider_item_instance.to_dict()
 provider_item_from_dict = ProviderItem.from_dict(provider_item_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

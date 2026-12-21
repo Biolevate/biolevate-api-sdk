@@ -1,28 +1,8 @@
-"""Unit test fixtures: mock HTTP client via respx."""
+"""Workspace routes used by the mocked HTTP requests."""
 
 import pytest
-import respx
-
-from biolevate import BiolevateClient
 
 
 @pytest.fixture
-def base_url() -> str:
-    return "https://api.test.biolevate.com"
-
-
-@pytest.fixture
-def token() -> str:
-    return "test-jwt-token"
-
-
-@pytest.fixture
-def client(base_url: str, token: str) -> BiolevateClient:
-    return BiolevateClient(base_url=base_url, token=token)
-
-
-@pytest.fixture
-def mock_http():
-    """Activate respx mock transport for the duration of a test."""
-    with respx.mock:
-        yield respx
+def workspace_url(base_url: str, workspace_id: str) -> str:
+    return f"{base_url}/api/core/workspaces/{workspace_id}"

@@ -6,9 +6,9 @@ Request for presigned upload URL
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**key** | **str** | Full file key (must not end with &#39;/&#39;) | 
-**size** | **int** | File size in bytes | [optional] 
-**media_type** | **str** | Media type | [optional] 
+**key** | **str** | Full file key (must not end with &#39;/&#39;) |
+**media_type** | **str** | Media type | [optional]
+**size** | **int** | File size in bytes | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ upload_url_request_dict = upload_url_request_instance.to_dict()
 upload_url_request_from_dict = UploadUrlRequest.from_dict(upload_url_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

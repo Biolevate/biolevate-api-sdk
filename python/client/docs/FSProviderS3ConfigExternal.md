@@ -5,8 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**bucket_name** | **str** |  | 
-**region** | **str** |  | 
+**bucket_name** | **str** |  |
+**endpoint_url** | **str** |  | [optional]
+**region** | **str** |  |
 
 ## Example
 
@@ -26,5 +27,3 @@ fs_provider_s3_config_external_dict = fs_provider_s3_config_external_instance.to
 fs_provider_s3_config_external_from_dict = FSProviderS3ConfigExternal.from_dict(fs_provider_s3_config_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

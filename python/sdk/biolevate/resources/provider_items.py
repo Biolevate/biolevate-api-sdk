@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from http import HTTPStatus
 from typing import TYPE_CHECKING, BinaryIO
+from uuid import UUID
 
 from biolevate.exceptions import APIError, AuthenticationError, NotFoundError
 
@@ -19,13 +19,15 @@ class ProviderItemsResource:
     Provides methods to list, upload, download, rename, and delete items.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the provider items resource.  Paths are relative to the provider root.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     async def list(
         self,
@@ -36,7 +38,7 @@ class ProviderItemsResource:
 
         Args:
             provider_id: The provider ID.
-            path: Directory path to list (default: root).
+            key: Directory key to list (default: root).
 
         Returns:
             List of items in the directory.
@@ -57,7 +59,7 @@ class ProviderItemsResource:
         api = ProviderItemsApi(self._client)
 
         try:
-            return await api.list_items(provider_id=provider_id, key=key)
+            return await api.list_items(workspace_id=self._workspace_id, provider_id=provider_id, key=key)
         except NotFoundException as e:
             raise NotFoundError(f"Key not found: {key}") from e
         except UnauthorizedException as e:
@@ -92,38 +94,30 @@ class ProviderItemsResource:
             AuthenticationError: If authentication fails.
             APIError: If the API returns an unexpected error.
         """
-        import httpx
+        from biolevate_client.api.provider_items_api import ProviderItemsApi
+        from biolevate_client.exceptions import (
+            ApiException,
+            ForbiddenException,
+            NotFoundException,
+            UnauthorizedException,
+        )
 
-        from biolevate_client.models import ProviderItem as ProviderItemModel
-
-        config = self._client.configuration
-        base_url = config.host.rstrip("/")
-        headers = {"Authorization": f"Bearer {config.access_token}"}
-
-        async with httpx.AsyncClient() as http_client:
-            response = await http_client.post(
-                f"{base_url}/api/core/providers/{provider_id}/items",
-                params={"key": key},
-                files={"file": (file_name, file, mime_type)},
-                headers=headers,
+        api = ProviderItemsApi(self._client)
+        try:
+            return await api.upload_file(
+                provider_id=provider_id,
+                workspace_id=self._workspace_id,
+                key=key,
+                file=(file_name, file, mime_type),
             )
-
-        if response.status_code == HTTPStatus.UNAUTHORIZED:
-            raise AuthenticationError("Authentication failed")
-
-        if response.status_code == HTTPStatus.FORBIDDEN:
-            raise AuthenticationError("Access denied to provider")
-
-        if response.status_code == HTTPStatus.NOT_FOUND:
-            raise NotFoundError(f"Key not found: {key}")
-
-        if response.status_code != HTTPStatus.CREATED:
-            raise APIError(response.status_code, f"Failed to upload file: {response.text}")
-
-        result = ProviderItemModel.from_dict(response.json())
-        if result is None:
-            raise APIError(500, "Failed to parse upload response")
-        return result
+        except NotFoundException as e:
+            raise NotFoundError(f"Key not found: {key}") from e
+        except UnauthorizedException as e:
+            raise AuthenticationError("Authentication failed") from e
+        except ForbiddenException as e:
+            raise AuthenticationError("Access denied to provider") from e
+        except ApiException as e:
+            raise APIError(e.status or 500, str(e.reason)) from e
 
     async def create_folder(
         self,
@@ -144,37 +138,30 @@ class ProviderItemsResource:
             AuthenticationError: If authentication fails.
             APIError: If the API returns an unexpected error.
         """
-        import httpx
+        from biolevate_client.api.provider_items_api import ProviderItemsApi
+        from biolevate_client.exceptions import (
+            ApiException,
+            ForbiddenException,
+            NotFoundException,
+            UnauthorizedException,
+        )
+        from biolevate_client.models import CreateItemRequest
 
-        from biolevate_client.models import ProviderItem as ProviderItemModel
-
-        config = self._client.configuration
-        base_url = config.host.rstrip("/")
-        headers = {"Authorization": f"Bearer {config.access_token}"}
-
-        async with httpx.AsyncClient() as http_client:
-            response = await http_client.post(
-                f"{base_url}/api/core/providers/{provider_id}/items",
-                json={"key": key},
-                headers=headers,
+        api = ProviderItemsApi(self._client)
+        try:
+            return await api.create_folder(
+                provider_id=provider_id,
+                workspace_id=self._workspace_id,
+                create_item_request=CreateItemRequest(key=key),
             )
-
-        if response.status_code == HTTPStatus.UNAUTHORIZED:
-            raise AuthenticationError("Authentication failed")
-
-        if response.status_code == HTTPStatus.FORBIDDEN:
-            raise AuthenticationError("Access denied to provider")
-
-        if response.status_code == HTTPStatus.NOT_FOUND:
-            raise NotFoundError(f"Key not found: {key}")
-
-        if response.status_code not in (HTTPStatus.OK, HTTPStatus.CREATED):
-            raise APIError(response.status_code, f"Failed to create folder: {response.text}")
-
-        result = ProviderItemModel.from_dict(response.json())
-        if result is None:
-            raise APIError(500, "Failed to parse folder response")
-        return result
+        except NotFoundException as e:
+            raise NotFoundError(f"Key not found: {key}") from e
+        except UnauthorizedException as e:
+            raise AuthenticationError("Authentication failed") from e
+        except ForbiddenException as e:
+            raise AuthenticationError("Access denied to provider") from e
+        except ApiException as e:
+            raise APIError(e.status or 500, str(e.reason)) from e
 
     async def rename(
         self,
@@ -210,6 +197,7 @@ class ProviderItemsResource:
 
         try:
             return await api.rename_item(
+                workspace_id=self._workspace_id,
                 provider_id=provider_id,
                 new_name=new_name,
                 item_reference=ItemReference(
@@ -234,9 +222,7 @@ class ProviderItemsResource:
 
         Args:
             provider_id: The provider ID.
-            path: Directory path containing the item.
-            name: Item name to delete.
-            item_type: Type of item ('FILE' or 'FOLDER').
+            key: File or folder key returned by the provider.
 
         Raises:
             NotFoundError: If the item is not found.
@@ -256,6 +242,7 @@ class ProviderItemsResource:
 
         try:
             await api.delete_item(
+                workspace_id=self._workspace_id,
                 provider_id=provider_id,
                 item_reference=ItemReference(
                     key=key,
@@ -263,6 +250,29 @@ class ProviderItemsResource:
             )
         except NotFoundException as e:
             raise NotFoundError(f"Item '{key}' not found") from e
+        except UnauthorizedException as e:
+            raise AuthenticationError("Authentication failed") from e
+        except ForbiddenException as e:
+            raise AuthenticationError("Access denied to provider") from e
+        except ApiException as e:
+            raise APIError(e.status or 500, str(e.reason)) from e
+
+    async def get_file_content(self, provider_id: str, key: str) -> bytes:
+        """Download a file through the API, including from providers without presigned URLs."""
+        from biolevate_client.api.provider_items_api import ProviderItemsApi
+        from biolevate_client.exceptions import (
+            ApiException,
+            ForbiddenException,
+            NotFoundException,
+            UnauthorizedException,
+        )
+
+        api = ProviderItemsApi(self._client)
+        try:
+            content = await api.get_file_content(workspace_id=self._workspace_id, provider_id=provider_id, key=key)
+            return bytes(content)
+        except NotFoundException as e:
+            raise NotFoundError(f"File not found: {key}") from e
         except UnauthorizedException as e:
             raise AuthenticationError("Authentication failed") from e
         except ForbiddenException as e:
@@ -280,8 +290,7 @@ class ProviderItemsResource:
 
         Args:
             provider_id: The provider ID.
-            path: Directory path containing the file.
-            name: File name.
+            key: File key returned by the provider.
             expiration_minutes: Optional URL expiration time in minutes.
 
         Returns:
@@ -304,6 +313,7 @@ class ProviderItemsResource:
 
         try:
             return await api.get_download_url(
+                workspace_id=self._workspace_id,
                 provider_id=provider_id,
                 key=key,
                 expiration_minutes=expiration_minutes,
@@ -354,6 +364,7 @@ class ProviderItemsResource:
 
         try:
             return await api.get_upload_url(
+                workspace_id=self._workspace_id,
                 provider_id=provider_id,
                 upload_url_request=UploadUrlRequest(
                     key=key,
@@ -379,8 +390,7 @@ class ProviderItemsResource:
 
         Args:
             provider_id: The provider ID.
-            path: Directory path where the file was uploaded.
-            file_name: Name of the uploaded file.
+            key: File key used to request the upload URL.
 
         Returns:
             The created provider item.
@@ -403,6 +413,7 @@ class ProviderItemsResource:
 
         try:
             return await api.confirm_upload(
+                workspace_id=self._workspace_id,
                 provider_id=provider_id,
                 confirm_upload_request=ConfirmUploadRequest(
                     key=key,

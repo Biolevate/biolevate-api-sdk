@@ -24,10 +24,12 @@ from biolevate_client.models.elise_document_statement import EliseDocumentStatem
 from biolevate_client.models.elise_web_statement import EliseWebStatement
 
 BASE_URL = "https://example.test"
+WORKSPACE_ID = "00000000-0000-0000-0000-000000000001"
+WORKSPACE_PATH = f"/api/core/workspaces/{WORKSPACE_ID}"
 JOB_ID = "job-123"
 EXPECTED_CONTENT = "Biolevate is a leading company in document intelligence."
 
-# Shape returned by /api/core/*/jobs/{id}/annotations
+# Shape returned by the job annotation endpoints.
 SAMPLE_ANNOTATION_RESPONSE: list[dict[str, Any]] = [
     {
         "id": {"id": "aaaabbbb-cccc-dddd-eeee-ffffaaaabbbb", "entityType": "ANNOTATION"},
@@ -59,10 +61,10 @@ SAMPLE_ANNOTATION_RESPONSE: list[dict[str, Any]] = [
 ]
 
 ANNOTATION_ENDPOINTS: list[tuple[str, str]] = [
-    ("extraction", f"/api/core/extraction/jobs/{JOB_ID}/annotations"),
-    ("question_answering", f"/api/core/qa/jobs/{JOB_ID}/annotations"),
-    ("multi_dimensional_extraction", f"/api/core/multi-dim-extraction/jobs/{JOB_ID}/annotations"),
-    ("agent", f"/api/core/agent/jobs/{JOB_ID}/annotations"),
+    ("extraction", f"{WORKSPACE_PATH}/extraction/jobs/{JOB_ID}/annotations"),
+    ("question_answering", f"{WORKSPACE_PATH}/qa/jobs/{JOB_ID}/annotations"),
+    ("multi_dimensional_extraction", f"{WORKSPACE_PATH}/multi-dim-extraction/jobs/{JOB_ID}/annotations"),
+    ("agent", f"{WORKSPACE_PATH}/agent/jobs/{JOB_ID}/annotations"),
 ]
 
 
@@ -137,7 +139,7 @@ def test_api_client_deserialize() -> None:
 async def test_sdk_annotation_endpoints() -> None:
     print("\n[3] Biolevate SDK (mocked annotation endpoints)")
 
-    async with BiolevateClient(base_url=BASE_URL, token="test-token") as client:
+    async with BiolevateClient(base_url=BASE_URL, token="test-token", workspace_id=WORKSPACE_ID) as client:
         for resource_name, path in ANNOTATION_ENDPOINTS:
             with respx.mock(base_url=BASE_URL, assert_all_called=False) as router:
                 route = router.get(path).mock(return_value=httpx.Response(200, json=SAMPLE_ANNOTATION_RESPONSE))

@@ -7,7 +7,7 @@ import time
 
 import pytest
 
-from biolevate import BiolevateClient
+from biolevate import BiolevateClient, NotFoundError
 
 _RUN_ID = str(int(time.time()))
 
@@ -26,7 +26,7 @@ class TestProviderItemsCreateFolder:
         assert item is not None
         assert item.type == "FOLDER"
 
-        await live_client.items.delete(provider_id, key=subfolder_key)
+        await live_client.items.delete(provider_id, key=item.key)
 
 
 @pytest.mark.asyncio
@@ -52,7 +52,10 @@ class TestProviderItemsUpload:
         assert item.key.endswith(file_name)
         assert item.type == "FILE"
 
-        await live_client.items.delete(provider_id, key=f"{test_folder_key}{file_name}")
+        try:
+            assert await live_client.items.get_file_content(provider_id, key=item.key) == content
+        finally:
+            await live_client.items.delete(provider_id, key=item.key)
 
 
 @pytest.mark.asyncio
@@ -100,9 +103,8 @@ class TestProviderItemsRename:
     ) -> None:
         original_name = f"rename-source-{_RUN_ID}.txt"
         renamed_name = f"rename-dest-{_RUN_ID}.txt"
-        original_key = f"{test_folder_key}{original_name}"
 
-        await live_client.items.upload(
+        uploaded = await live_client.items.upload(
             provider_id,
             key=test_folder_key,
             file=io.BytesIO(b"to be renamed"),
@@ -110,11 +112,11 @@ class TestProviderItemsRename:
             mime_type="text/plain",
         )
 
-        item = await live_client.items.rename(provider_id, key=original_key, new_name=renamed_name)
+        item = await live_client.items.rename(provider_id, key=uploaded.key, new_name=renamed_name)
 
         assert item.key.endswith(renamed_name)
 
-        await live_client.items.delete(provider_id, key=f"{test_folder_key}{renamed_name}")
+        await live_client.items.delete(provider_id, key=item.key)
 
 
 @pytest.mark.asyncio
@@ -128,16 +130,17 @@ class TestProviderItemsGetDownloadUrl:
         result = await live_client.items.get_download_url(provider_id, key=uploaded_item_key)
 
         assert result.url is not None
-        assert result.url.startswith("http")
+        assert result.url.startswith(("https://", "http://", f"/api/core/workspaces/{live_client.workspace_id}/"))
 
-    async def test_returns_url_even_for_missing_file(
+    async def test_missing_file_content_returns_not_found(
         self,
         live_client: BiolevateClient,
         provider_id: str,
+        test_folder_key: str,
     ) -> None:
-        result = await live_client.items.get_download_url(provider_id, key="ghost/file.pdf")
-        assert result.url is not None
-        assert result.url.startswith("http")
+        # Some providers issue a URL before checking whether the file exists.
+        with pytest.raises(NotFoundError):
+            await live_client.items.get_file_content(provider_id, key=f"{test_folder_key}missing.pdf")
 
 
 @pytest.mark.asyncio
@@ -149,9 +152,8 @@ class TestProviderItemsDelete:
         test_folder_key: str,
     ) -> None:
         file_name = f"delete-me-{_RUN_ID}.txt"
-        file_key = f"{test_folder_key}{file_name}"
 
-        await live_client.items.upload(
+        uploaded = await live_client.items.upload(
             provider_id,
             key=test_folder_key,
             file=io.BytesIO(b"temporary"),
@@ -159,7 +161,7 @@ class TestProviderItemsDelete:
             mime_type="text/plain",
         )
 
-        await live_client.items.delete(provider_id, key=file_key)
+        await live_client.items.delete(provider_id, key=uploaded.key)
 
     async def test_delete_completes_for_existing_item(
         self,
@@ -168,12 +170,11 @@ class TestProviderItemsDelete:
         test_folder_key: str,
     ) -> None:
         file_name = f"delete-check-{_RUN_ID}.txt"
-        file_key = f"{test_folder_key}{file_name}"
-        await live_client.items.upload(
+        uploaded = await live_client.items.upload(
             provider_id,
             key=test_folder_key,
             file=io.BytesIO(b"to be deleted"),
             file_name=file_name,
             mime_type="text/plain",
         )
-        await live_client.items.delete(provider_id, key=file_key)
+        await live_client.items.delete(provider_id, key=uploaded.key)

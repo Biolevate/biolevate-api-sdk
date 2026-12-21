@@ -37,6 +37,7 @@ from biolevate.models import (
     MDEJobInputs,
     MDEJobOutputs,
     MetadataOnlyMatch,
+    MetadataOnlyOntology,
     MetaInput,
     Ontology,
     Provider,
@@ -95,6 +96,7 @@ __all__ = [
     "SourceMatches",
     "FileMatch",
     "MetadataOnlyMatch",
+    "MetadataOnlyOntology",
     "JobStatistics",
     # QA
     "QuestionInput",

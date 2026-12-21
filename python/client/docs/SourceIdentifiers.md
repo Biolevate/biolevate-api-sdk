@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**doi** | **str** |  | [optional] 
-**id** | **str** |  | [optional] 
-**open_access_id** | **str** |  | [optional] 
+**doi** | **str** |  | [optional]
+**id** | **str** |  | [optional]
+**open_access_id** | **str** |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ source_identifiers_dict = source_identifiers_instance.to_dict()
 source_identifiers_from_dict = SourceIdentifiers.from_dict(source_identifiers_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

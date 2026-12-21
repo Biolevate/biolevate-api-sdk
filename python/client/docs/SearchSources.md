@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**source_identifiers** | [**List[SourceIdentifiers]**](SourceIdentifiers.md) |  | [optional] 
+**source_identifiers** | [**List[SourceIdentifiers]**](SourceIdentifiers.md) |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ search_sources_dict = search_sources_instance.to_dict()
 search_sources_from_dict = SearchSources.from_dict(search_sources_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**results** | [**List[EliseQAResult]**](EliseQAResult.md) |  | [optional] 
+**results** | [**List[EliseQAResult]**](EliseQAResult.md) |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ qa_job_outputs_dict = qa_job_outputs_instance.to_dict()
 qa_job_outputs_from_dict = QAJobOutputs.from_dict(qa_job_outputs_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

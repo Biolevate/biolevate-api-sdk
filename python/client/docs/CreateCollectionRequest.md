@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | 
-**description** | **str** |  | [optional] 
-**icon** | **str** |  | [optional] 
+**description** | **str** |  | [optional]
+**icon** | **str** |  | [optional]
+**name** | **str** |  |
 
 ## Example
 
@@ -27,5 +27,3 @@ create_collection_request_dict = create_collection_request_instance.to_dict()
 create_collection_request_from_dict = CreateCollectionRequest.from_dict(create_collection_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

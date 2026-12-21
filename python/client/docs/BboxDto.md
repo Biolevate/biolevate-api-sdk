@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**x0** | **float** |  | [optional] 
-**y0** | **float** |  | [optional] 
-**x1** | **float** |  | [optional] 
-**y1** | **float** |  | [optional] 
+**x0** | **float** |  | [optional]
+**x1** | **float** |  | [optional]
+**y0** | **float** |  | [optional]
+**y1** | **float** |  | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ bbox_dto_dict = bbox_dto_instance.to_dict()
 bbox_dto_from_dict = BboxDto.from_dict(bbox_dto_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

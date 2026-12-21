@@ -6,7 +6,7 @@ position
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** |  | [optional] 
+**type** | **str** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ position_dto_dict = position_dto_instance.to_dict()
 position_dto_from_dict = PositionDto.from_dict(position_dto_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

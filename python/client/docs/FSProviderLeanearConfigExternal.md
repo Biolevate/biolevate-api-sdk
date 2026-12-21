@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**project_id** | **str** |  | 
-**bucket_name** | **str** |  | 
-**default_policy** | **str** |  | 
+**bucket_name** | **str** |  |
+**default_policy** | **str** |  |
+**project_id** | **str** |  |
 
 ## Example
 
@@ -27,5 +27,3 @@ fs_provider_leanear_config_external_dict = fs_provider_leanear_config_external_i
 fs_provider_leanear_config_external_from_dict = FSProviderLeanearConfigExternal.from_dict(fs_provider_leanear_config_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

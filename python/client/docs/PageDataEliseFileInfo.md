@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**data** | [**List[EliseFileInfo]**](EliseFileInfo.md) |  | [optional] 
-**total_pages** | **int** |  | [optional] 
-**total_elements** | **int** |  | [optional] 
-**has_next** | **bool** |  | [optional] 
+**data** | [**List[EliseFileInfo]**](EliseFileInfo.md) |  | [optional]
+**has_next** | **bool** |  | [optional]
+**total_elements** | **int** |  | [optional]
+**total_pages** | **int** |  | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ page_data_elise_file_info_dict = page_data_elise_file_info_instance.to_dict()
 page_data_elise_file_info_from_dict = PageDataEliseFileInfo.from_dict(page_data_elise_file_info_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

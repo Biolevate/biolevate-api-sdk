@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from biolevate.exceptions import APIError, AuthenticationError, NotFoundError
 
@@ -26,13 +27,15 @@ class MultiDimensionalExtractionResource:
     and columns from indexed files.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the multi-dimensional extraction resource.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     async def list_jobs(
         self,
@@ -56,7 +59,9 @@ class MultiDimensionalExtractionResource:
             AuthenticationError: If authentication fails or access is denied.
             APIError: If the API returns an unexpected error.
         """
-        from biolevate_client.api.multi_dimensional_extraction_api import MultiDimensionalExtractionApi
+        from biolevate_client.api.multi_dimensional_extraction_api import (
+            MultiDimensionalExtractionApi,
+        )
         from biolevate_client.exceptions import (
             ApiException,
             ForbiddenException,
@@ -67,6 +72,7 @@ class MultiDimensionalExtractionResource:
 
         try:
             return await api.list_mde_jobs(
+                workspace_id=self._workspace_id,
                 page=page,
                 page_size=page_size,
                 sort_property=sort_by,
@@ -107,7 +113,9 @@ class MultiDimensionalExtractionResource:
             AuthenticationError: If authentication fails or access is denied.
             APIError: If the API returns an unexpected error.
         """
-        from biolevate_client.api.multi_dimensional_extraction_api import MultiDimensionalExtractionApi
+        from biolevate_client.api.multi_dimensional_extraction_api import (
+            MultiDimensionalExtractionApi,
+        )
         from biolevate_client.exceptions import (
             ApiException,
             ForbiddenException,
@@ -119,6 +127,7 @@ class MultiDimensionalExtractionResource:
 
         try:
             return await api.create_mde_job(
+                workspace_id=self._workspace_id,
                 create_mde_request=CreateMDERequest(
                     files=FilesInput(
                         fileIds=file_ids,
@@ -127,7 +136,7 @@ class MultiDimensionalExtractionResource:
                     schema=schema,
                     prompt=prompt,
                     config=config,
-                )
+                ),
             )
         except UnauthorizedException as e:
             raise AuthenticationError("Authentication failed") from e
@@ -150,7 +159,9 @@ class MultiDimensionalExtractionResource:
             AuthenticationError: If authentication fails or access is denied.
             APIError: If the API returns an unexpected error.
         """
-        from biolevate_client.api.multi_dimensional_extraction_api import MultiDimensionalExtractionApi
+        from biolevate_client.api.multi_dimensional_extraction_api import (
+            MultiDimensionalExtractionApi,
+        )
         from biolevate_client.exceptions import (
             ApiException,
             ForbiddenException,
@@ -161,7 +172,7 @@ class MultiDimensionalExtractionResource:
         api = MultiDimensionalExtractionApi(self._client)
 
         try:
-            return await api.get_mde_job(job_id=job_id)
+            return await api.get_mde_job(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -185,7 +196,9 @@ class MultiDimensionalExtractionResource:
             AuthenticationError: If authentication fails or access is denied.
             APIError: If the API returns an unexpected error.
         """
-        from biolevate_client.api.multi_dimensional_extraction_api import MultiDimensionalExtractionApi
+        from biolevate_client.api.multi_dimensional_extraction_api import (
+            MultiDimensionalExtractionApi,
+        )
         from biolevate_client.exceptions import (
             ApiException,
             ForbiddenException,
@@ -196,7 +209,7 @@ class MultiDimensionalExtractionResource:
         api = MultiDimensionalExtractionApi(self._client)
 
         try:
-            return await api.get_mde_job_inputs(job_id=job_id)
+            return await api.get_mde_job_inputs(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -220,7 +233,9 @@ class MultiDimensionalExtractionResource:
             AuthenticationError: If authentication fails or access is denied.
             APIError: If the API returns an unexpected error.
         """
-        from biolevate_client.api.multi_dimensional_extraction_api import MultiDimensionalExtractionApi
+        from biolevate_client.api.multi_dimensional_extraction_api import (
+            MultiDimensionalExtractionApi,
+        )
         from biolevate_client.exceptions import (
             ApiException,
             ForbiddenException,
@@ -231,7 +246,7 @@ class MultiDimensionalExtractionResource:
         api = MultiDimensionalExtractionApi(self._client)
 
         try:
-            return await api.get_mde_job_outputs(job_id=job_id)
+            return await api.get_mde_job_outputs(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:
@@ -255,7 +270,9 @@ class MultiDimensionalExtractionResource:
             AuthenticationError: If authentication fails or access is denied.
             APIError: If the API returns an unexpected error.
         """
-        from biolevate_client.api.multi_dimensional_extraction_api import MultiDimensionalExtractionApi
+        from biolevate_client.api.multi_dimensional_extraction_api import (
+            MultiDimensionalExtractionApi,
+        )
         from biolevate_client.exceptions import (
             ApiException,
             ForbiddenException,
@@ -266,7 +283,7 @@ class MultiDimensionalExtractionResource:
         api = MultiDimensionalExtractionApi(self._client)
 
         try:
-            return await api.get_mde_job_annotations(job_id=job_id)
+            return await api.get_mde_job_annotations(workspace_id=self._workspace_id, job_id=job_id)
         except NotFoundException as e:
             raise NotFoundError(f"Job '{job_id}' not found") from e
         except UnauthorizedException as e:

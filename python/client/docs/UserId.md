@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
+**id** | **str** |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ user_id_dict = user_id_instance.to_dict()
 user_id_from_dict = UserId.from_dict(user_id_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

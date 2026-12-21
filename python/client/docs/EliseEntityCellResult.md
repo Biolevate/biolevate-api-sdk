@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**column_key** | **str** |  | [optional] 
-**value** | **object** |  | [optional] 
-**explanation** | **str** |  | [optional] 
-**reference_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional] 
+**column_key** | **str** |  | [optional]
+**explanation** | **str** |  | [optional]
+**reference_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional]
+**value** | **object** |  | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ elise_entity_cell_result_dict = elise_entity_cell_result_instance.to_dict()
 elise_entity_cell_result_from_dict = EliseEntityCellResult.from_dict(elise_entity_cell_result_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

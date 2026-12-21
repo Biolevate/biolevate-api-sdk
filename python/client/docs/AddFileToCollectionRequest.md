@@ -6,7 +6,7 @@ Request to add a file to a collection
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**file_id** | **str** | EliseFile ID to add to the collection | 
+**file_id** | **str** | EliseFile ID to add to the collection |
 
 ## Example
 
@@ -26,5 +26,3 @@ add_file_to_collection_request_dict = add_file_to_collection_request_instance.to
 add_file_to_collection_request_from_dict = AddFileToCollectionRequest.from_dict(add_file_to_collection_request_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

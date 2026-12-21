@@ -5,14 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**sources_queried** | **int** |  | [optional] 
-**sources_matched_locally** | **int** |  | [optional] 
-**sources_matched_remotely** | **int** |  | [optional] 
-**sources_unmatched** | **int** |  | [optional] 
-**remote_search_status** | **str** |  | [optional] 
-**total_file_matches** | **int** |  | [optional] 
-**total_metadata_only_matches** | **int** |  | [optional] 
-**errors_by_search_result_id** | **Dict[str, str]** |  | [optional] 
+**errors_by_search_result_id** | **Dict[str, str]** |  | [optional]
+**remote_search_status** | **str** |  | [optional]
+**sources_matched_locally** | **int** |  | [optional]
+**sources_matched_remotely** | **int** |  | [optional]
+**sources_queried** | **int** |  | [optional]
+**sources_unmatched** | **int** |  | [optional]
+**total_file_matches** | **int** |  | [optional]
+**total_metadata_only_matches** | **int** |  | [optional]
 
 ## Example
 
@@ -32,5 +32,3 @@ job_statistics_dict = job_statistics_instance.to_dict()
 job_statistics_from_dict = JobStatistics.from_dict(job_statistics_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

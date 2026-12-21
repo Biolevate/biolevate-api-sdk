@@ -5,6 +5,7 @@ before running:
 
     BIOLEVATE_API_URL=http://localhost:8080
     BIOLEVATE_TOKEN=<your-personal-access-token>
+    BIOLEVATE_WORKSPACE_ID=<your-workspace-uuid>
 
 Run only integration tests with:
 
@@ -31,10 +32,11 @@ from biolevate import BiolevateClient
 
 _BASE_URL = os.getenv("BIOLEVATE_API_URL", "")
 _TOKEN = os.getenv("BIOLEVATE_TOKEN", "")
+_WORKSPACE_ID = os.getenv("BIOLEVATE_WORKSPACE_ID", "")
 
 _REQUIRES_SERVER = pytest.mark.skipif(
-    not _BASE_URL or not _TOKEN,
-    reason="BIOLEVATE_API_URL and BIOLEVATE_TOKEN must be set to run integration tests",
+    not _BASE_URL or not _TOKEN or not _WORKSPACE_ID,
+    reason="Set BIOLEVATE_API_URL, BIOLEVATE_TOKEN and BIOLEVATE_WORKSPACE_ID to run integration tests",
 )
 
 
@@ -53,7 +55,7 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
 async def live_client() -> AsyncGenerator[BiolevateClient, None]:
-    async with BiolevateClient(base_url=_BASE_URL, token=_TOKEN) as client:
+    async with BiolevateClient(base_url=_BASE_URL, token=_TOKEN, workspace_id=_WORKSPACE_ID) as client:
         yield client
 
 
@@ -78,10 +80,11 @@ async def provider_id(live_client: BiolevateClient) -> str:
 async def test_folder_key(provider_id: str, live_client: BiolevateClient) -> AsyncGenerator[str, None]:
     """Create a temporary folder in the provider and clean it up after the session."""
     folder_key = f"sdk-integration-tests-{_TEST_RUN_ID}/"
-    await live_client.items.create_folder(provider_id, key=folder_key)
-    yield folder_key
+    folder = await live_client.items.create_folder(provider_id, key=folder_key)
+    assert folder.key
+    yield folder.key
     with contextlib.suppress(Exception):
-        await live_client.items.delete(provider_id, key=folder_key)
+        await live_client.items.delete(provider_id, key=folder.key)
 
 
 @pytest_asyncio.fixture(scope="session", loop_scope="session")
@@ -98,14 +101,15 @@ async def uploaded_item_key(
         b"products including Elise, a platform for AI-powered document analysis."
     )
 
-    await live_client.items.upload(
+    item = await live_client.items.upload(
         provider_id,
         key=test_folder_key,
         file=io.BytesIO(content),
         file_name=file_name,
         mime_type="text/plain",
     )
-    return f"{test_folder_key}{file_name}"
+    assert item.key
+    return item.key
 
 
 @pytest_asyncio.fixture(scope="session", loop_scope="session")

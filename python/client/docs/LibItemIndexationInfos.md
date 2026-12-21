@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status** | **str** |  | [optional] 
-**error_message** | **str** |  | [optional] 
-**error_traceback** | **str** |  | [optional] 
+**error_message** | **str** |  | [optional]
+**error_traceback** | **str** |  | [optional]
+**status** | **str** |  | [optional]
 
 ## Example
 
@@ -27,5 +27,3 @@ lib_item_indexation_infos_dict = lib_item_indexation_infos_instance.to_dict()
 lib_item_indexation_infos_from_dict = LibItemIndexationInfos.from_dict(lib_item_indexation_infos_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

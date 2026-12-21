@@ -6,8 +6,8 @@ A single input item submitted to the agent (role + text content)
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**role** | **str** | Author of the item | 
-**content** | **str** | Plain text content of the item | 
+**content** | **str** | Plain text content of the item |
+**role** | **str** | Author role of an input item submitted to the agent. The role drives how the underlying LLM weights the content: SYSTEM messages set persona and behavioral rules, USER messages carry the actual question/instruction |
 
 ## Example
 
@@ -27,5 +27,3 @@ agent_input_dict = agent_input_instance.to_dict()
 agent_input_from_dict = AgentInput.from_dict(agent_input_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

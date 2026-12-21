@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **str** |  | 
+**name** | **str** |  |
 
 ## Example
 
@@ -25,5 +25,3 @@ fs_provider_local_config_external_dict = fs_provider_local_config_external_insta
 fs_provider_local_config_external_from_dict = FSProviderLocalConfigExternal.from_dict(fs_provider_local_config_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

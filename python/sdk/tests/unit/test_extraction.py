@@ -20,10 +20,10 @@ class TestExtractionListJobs:
     async def test_returns_page_of_jobs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_page_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs").mock(return_value=Response(200, json=job_page_payload))
+        respx.get(f"{workspace_url}/extraction/jobs").mock(return_value=Response(200, json=job_page_payload))
 
         page = await client.extraction.list_jobs()
 
@@ -34,12 +34,10 @@ class TestExtractionListJobs:
     async def test_sends_pagination_params(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/extraction/jobs").mock(
-            return_value=Response(200, json=job_page_payload)
-        )
+        route = respx.get(f"{workspace_url}/extraction/jobs").mock(return_value=Response(200, json=job_page_payload))
 
         await client.extraction.list_jobs(page=1, page_size=25)
 
@@ -51,9 +49,9 @@ class TestExtractionListJobs:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/extraction/jobs").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.list_jobs()
@@ -62,9 +60,9 @@ class TestExtractionListJobs:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/extraction/jobs").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.list_jobs()
@@ -76,12 +74,12 @@ class TestExtractionCreateJob:
     async def test_creates_job_with_file_ids(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
         from biolevate_client.models import EliseMetaInput
 
-        respx.post(f"{base_url}/api/core/extraction/jobs").mock(return_value=Response(200, json=job_payload))
+        respx.post(f"{workspace_url}/extraction/jobs").mock(return_value=Response(200, json=job_payload))
 
         meta = EliseMetaInput.model_validate(_meta_input())
         job = await client.extraction.create_job(metas=[meta], file_ids=[FILE_ID])
@@ -92,12 +90,12 @@ class TestExtractionCreateJob:
     async def test_creates_job_with_collection_ids(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
         from biolevate_client.models import EliseMetaInput
 
-        respx.post(f"{base_url}/api/core/extraction/jobs").mock(return_value=Response(200, json=job_payload))
+        respx.post(f"{workspace_url}/extraction/jobs").mock(return_value=Response(200, json=job_payload))
 
         meta = EliseMetaInput.model_validate(_meta_input())
         job = await client.extraction.create_job(metas=[meta], collection_ids=["c0ffee00-dead-beef-cafe-123456789abc"])
@@ -108,11 +106,11 @@ class TestExtractionCreateJob:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         from biolevate_client.models import EliseMetaInput
 
-        respx.post(f"{base_url}/api/core/extraction/jobs").mock(return_value=Response(401))
+        respx.post(f"{workspace_url}/extraction/jobs").mock(return_value=Response(401))
 
         meta = EliseMetaInput.model_validate(_meta_input())
         with pytest.raises(AuthenticationError):
@@ -122,11 +120,11 @@ class TestExtractionCreateJob:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
         from biolevate_client.models import EliseMetaInput
 
-        respx.post(f"{base_url}/api/core/extraction/jobs").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/extraction/jobs").mock(return_value=Response(500))
 
         meta = EliseMetaInput.model_validate(_meta_input())
         with pytest.raises(APIError) as exc_info:
@@ -141,10 +139,10 @@ class TestExtractionGetJob:
     async def test_returns_job_by_id(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}").mock(return_value=Response(200, json=job_payload))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}").mock(return_value=Response(200, json=job_payload))
 
         job = await client.extraction.get_job(JOB_ID)
 
@@ -155,9 +153,9 @@ class TestExtractionGetJob:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}").mock(
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -168,9 +166,9 @@ class TestExtractionGetJob:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job(JOB_ID)
@@ -179,9 +177,9 @@ class TestExtractionGetJob:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job(JOB_ID)
@@ -190,9 +188,9 @@ class TestExtractionGetJob:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.extraction.get_job(JOB_ID)
@@ -206,10 +204,10 @@ class TestExtractionGetJobInputs:
     async def test_returns_job_inputs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         extraction_job_inputs_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/inputs").mock(
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/inputs").mock(
             return_value=Response(200, json=extraction_job_inputs_payload)
         )
 
@@ -222,9 +220,9 @@ class TestExtractionGetJobInputs:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/inputs").mock(
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/inputs").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -235,9 +233,9 @@ class TestExtractionGetJobInputs:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/inputs").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/inputs").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job_inputs(JOB_ID)
@@ -246,9 +244,9 @@ class TestExtractionGetJobInputs:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/inputs").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/inputs").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job_inputs(JOB_ID)
@@ -257,9 +255,9 @@ class TestExtractionGetJobInputs:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/inputs").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/inputs").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.extraction.get_job_inputs(JOB_ID)
@@ -273,10 +271,10 @@ class TestExtractionGetJobOutputs:
     async def test_returns_job_outputs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         extraction_job_outputs_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/results").mock(
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/results").mock(
             return_value=Response(200, json=extraction_job_outputs_payload)
         )
 
@@ -289,9 +287,9 @@ class TestExtractionGetJobOutputs:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/results").mock(
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/results").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -302,9 +300,9 @@ class TestExtractionGetJobOutputs:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/results").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/results").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job_outputs(JOB_ID)
@@ -313,9 +311,9 @@ class TestExtractionGetJobOutputs:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/results").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/results").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job_outputs(JOB_ID)
@@ -324,9 +322,9 @@ class TestExtractionGetJobOutputs:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/results").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/results").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.extraction.get_job_outputs(JOB_ID)
@@ -340,10 +338,10 @@ class TestExtractionGetJobAnnotations:
     async def test_returns_list_of_annotations(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         annotation_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/annotations").mock(
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/annotations").mock(
             return_value=Response(200, json=[annotation_payload])
         )
 
@@ -357,9 +355,9 @@ class TestExtractionGetJobAnnotations:
     async def test_returns_empty_list(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(200, json=[]))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(200, json=[]))
 
         annotations = await client.extraction.get_job_annotations(JOB_ID)
 
@@ -369,9 +367,9 @@ class TestExtractionGetJobAnnotations:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/annotations").mock(
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/annotations").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 
@@ -382,9 +380,9 @@ class TestExtractionGetJobAnnotations:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job_annotations(JOB_ID)
@@ -393,9 +391,9 @@ class TestExtractionGetJobAnnotations:
     async def test_raises_authentication_error_on_403(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(403))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(403))
 
         with pytest.raises(AuthenticationError):
             await client.extraction.get_job_annotations(JOB_ID)
@@ -404,9 +402,9 @@ class TestExtractionGetJobAnnotations:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(500))
+        respx.get(f"{workspace_url}/extraction/jobs/{JOB_ID}/annotations").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.extraction.get_job_annotations(JOB_ID)

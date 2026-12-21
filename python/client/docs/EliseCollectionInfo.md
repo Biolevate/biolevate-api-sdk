@@ -5,25 +5,34 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**CollectionId**](CollectionId.md) |  | [optional] 
-**created_time** | **int** |  | [optional] 
-**owner** | [**UserId**](UserId.md) |  | [optional] 
-**policy** | [**PolicyId**](PolicyId.md) |  | [optional] 
-**name** | **str** |  | [optional] 
-**description** | **str** |  | [optional] 
-**icon** | **str** |  | [optional] 
-**owner_first_name** | **str** |  | [optional] 
-**owner_last_name** | **str** |  | [optional] 
-**owner_email** | **str** |  | [optional] 
-**owner_avatar_url** | **str** |  | [optional] 
-**files_count** | **int** |  | [optional] 
-**derived_from_collection_id** | [**CollectionId**](CollectionId.md) |  | [optional] 
-**derived_from_collection_name** | **str** |  | [optional] 
-**derived_from_view_id** | [**CollectionViewId**](CollectionViewId.md) |  | [optional] 
-**derived_from_view_name** | **str** |  | [optional] 
-**chained** | **bool** |  | [optional] 
-**derived_to_collection_id** | [**CollectionId**](CollectionId.md) |  | [optional] 
-**derived_to_collection_name** | **str** |  | [optional] 
+**chained** | **bool** |  | [optional]
+**created_time** | **int** |  | [optional]
+**derived_from_collection_id** | [**CollectionId**](CollectionId.md) |  | [optional]
+**derived_from_collection_name** | **str** |  | [optional]
+**derived_from_view_id** | [**CollectionViewId**](CollectionViewId.md) |  | [optional]
+**derived_from_view_name** | **str** |  | [optional]
+**derived_to_collection_id** | [**CollectionId**](CollectionId.md) |  | [optional]
+**derived_to_collection_name** | **str** |  | [optional]
+**description** | **str** |  | [optional]
+**files_count** | **int** |  | [optional]
+**group_id** | [**CollectionGroupId**](CollectionGroupId.md) |  | [optional]
+**icon** | **str** |  | [optional]
+**id** | [**CollectionId**](CollectionId.md) |  | [optional]
+**labels** | [**List[CollectionLabel]**](CollectionLabel.md) |  | [optional]
+**last_modifier** | [**UserId**](UserId.md) |  | [optional]
+**last_modifier_avatar_url** | **str** |  | [optional]
+**last_modifier_email** | **str** |  | [optional]
+**last_modifier_first_name** | **str** |  | [optional]
+**last_modifier_last_name** | **str** |  | [optional]
+**modified_time** | **int** |  | [optional]
+**name** | **str** |  | [optional]
+**owner** | [**UserId**](UserId.md) |  | [optional]
+**owner_avatar_url** | **str** |  | [optional]
+**owner_email** | **str** |  | [optional]
+**owner_first_name** | **str** |  | [optional]
+**owner_last_name** | **str** |  | [optional]
+**policy** | [**PolicyId**](PolicyId.md) |  | [optional]
+**workspace_id** | **UUID** |  | [optional]
 
 ## Example
 
@@ -43,5 +52,3 @@ elise_collection_info_dict = elise_collection_info_instance.to_dict()
 elise_collection_info_from_dict = EliseCollectionInfo.from_dict(elise_collection_info_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

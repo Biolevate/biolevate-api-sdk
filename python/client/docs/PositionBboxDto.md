@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**bbox** | [**BboxDto**](BboxDto.md) |  | [optional] 
-**page_number** | **int** |  | [optional] 
+**bbox** | [**BboxDto**](BboxDto.md) |  | [optional]
+**page_number** | **int** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ position_bbox_dto_dict = position_bbox_dto_instance.to_dict()
 position_bbox_dto_from_dict = PositionBboxDto.from_dict(position_bbox_dto_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

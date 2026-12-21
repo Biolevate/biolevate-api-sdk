@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import builtins
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from biolevate.exceptions import APIError, AuthenticationError, NotFoundError
 
@@ -18,13 +20,15 @@ class FilesResource:
     as well as manage indexation and ontologies.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the files resource.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     async def list(
         self,
@@ -61,6 +65,7 @@ class FilesResource:
 
         try:
             return await api.list_files(
+                workspace_id=self._workspace_id,
                 provider_id=provider_id,
                 page=page,
                 page_size=page_size,
@@ -85,8 +90,7 @@ class FilesResource:
 
         Args:
             provider_id: The provider ID where the file exists.
-            path: The directory path containing the file.
-            name: The file name.
+            key: The file key returned by the provider, including any workspace prefix.
 
         Returns:
             The created file info.
@@ -110,10 +114,11 @@ class FilesResource:
 
         try:
             return await api.create_file(
+                workspace_id=self._workspace_id,
                 create_file_request=CreateFileRequest(
                     providerId=provider_id,
                     key=key,
-                )
+                ),
             )
         except NotFoundException as e:
             raise NotFoundError(f"Provider item not found: {key}") from e
@@ -151,7 +156,7 @@ class FilesResource:
         api = FilesApi(self._client)
 
         try:
-            return await api.get_file(id=file_id)
+            return await api.get_file(workspace_id=self._workspace_id, id=file_id)
         except NotFoundException as e:
             raise NotFoundError(f"File '{file_id}' not found") from e
         except UnauthorizedException as e:
@@ -183,7 +188,7 @@ class FilesResource:
         api = FilesApi(self._client)
 
         try:
-            await api.delete_file(id=file_id)
+            await api.delete_file(workspace_id=self._workspace_id, id=file_id)
         except NotFoundException as e:
             raise NotFoundError(f"File '{file_id}' not found") from e
         except UnauthorizedException as e:
@@ -218,7 +223,7 @@ class FilesResource:
         api = FilesApi(self._client)
 
         try:
-            await api.reindex_file(id=file_id)
+            await api.reindex_file(workspace_id=self._workspace_id, id=file_id)
         except NotFoundException as e:
             raise NotFoundError(f"File '{file_id}' not found") from e
         except UnauthorizedException as e:
@@ -228,7 +233,7 @@ class FilesResource:
         except ApiException as e:
             raise APIError(e.status or 500, str(e.reason)) from e
 
-    async def get_ontologies(self, file_id: str) -> list[Ontology]:  # type: ignore[valid-type]
+    async def get_ontologies(self, file_id: str) -> builtins.list[Ontology]:
         """Get computed ontologies for a file.
 
         Args:
@@ -253,7 +258,7 @@ class FilesResource:
         api = FilesApi(self._client)
 
         try:
-            return await api.get_file_ontologies(id=file_id)
+            return await api.get_file_ontologies(workspace_id=self._workspace_id, id=file_id)
         except NotFoundException as e:
             raise NotFoundError(f"File '{file_id}' not found") from e
         except UnauthorizedException as e:
@@ -288,7 +293,7 @@ class FilesResource:
         api = FilesApi(self._client)
 
         try:
-            await api.recompute_file_ontologies(id=file_id)
+            await api.recompute_file_ontologies(workspace_id=self._workspace_id, id=file_id)
         except NotFoundException as e:
             raise NotFoundError(f"File '{file_id}' not found") from e
         except UnauthorizedException as e:

@@ -6,7 +6,7 @@ Optional job launch behaviour for input files
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**skip_unindexed_files** | **bool** | When false or omitted, the request is rejected if any input file is not indexed. When true, unindexed files are excluded and the job runs on indexed files only.  | [optional] 
+**skip_unindexed_files** | **bool** | When false or omitted, the request is rejected if any input file is not indexed. When true, unindexed files are excluded and the job runs on indexed files only.  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ job_launch_config_dict = job_launch_config_instance.to_dict()
 job_launch_config_from_dict = JobLaunchConfig.from_dict(job_launch_config_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

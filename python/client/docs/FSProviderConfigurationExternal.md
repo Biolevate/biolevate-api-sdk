@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **str** |  | [optional] 
+**type** | **str** |  | [optional]
 
 ## Example
 
@@ -25,5 +25,3 @@ fs_provider_configuration_external_dict = fs_provider_configuration_external_ins
 fs_provider_configuration_external_from_dict = FSProviderConfigurationExternal.from_dict(fs_provider_configuration_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

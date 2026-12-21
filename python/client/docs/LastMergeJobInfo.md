@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
-**status** | **str** |  | [optional] 
+**id** | **str** |  | [optional]
+**status** | **str** |  | [optional]
 
 ## Example
 
@@ -26,5 +26,3 @@ last_merge_job_info_dict = last_merge_job_info_instance.to_dict()
 last_merge_job_info_from_dict = LastMergeJobInfo.from_dict(last_merge_job_info_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

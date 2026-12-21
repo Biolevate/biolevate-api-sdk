@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**explanation** | **str** |  | [optional] 
-**annotation_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional] 
-**meta_name** | **str** |  | [optional] 
-**meta_value** | **object** |  | [optional] 
+**annotation_ids** | [**List[AnnotationId]**](AnnotationId.md) |  | [optional]
+**explanation** | **str** |  | [optional]
+**meta_name** | **str** |  | [optional]
+**meta_value** | **object** |  | [optional]
 
 ## Example
 
@@ -28,5 +28,3 @@ elise_ontology_meta_dict = elise_ontology_meta_instance.to_dict()
 elise_ontology_meta_from_dict = EliseOntologyMeta.from_dict(elise_ontology_meta_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-

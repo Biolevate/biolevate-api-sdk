@@ -34,12 +34,10 @@ class TestMultiDimensionalExtractionListJobs:
     async def test_returns_page_of_jobs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_page_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs").mock(
-            return_value=Response(200, json=job_page_payload)
-        )
+        respx.get(f"{workspace_url}/multi-dim-extraction/jobs").mock(return_value=Response(200, json=job_page_payload))
 
         page = await client.mde.list_jobs()
 
@@ -51,10 +49,10 @@ class TestMultiDimensionalExtractionListJobs:
     async def test_sends_pagination_params(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_page_payload: dict,
     ) -> None:
-        route = respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs").mock(
+        route = respx.get(f"{workspace_url}/multi-dim-extraction/jobs").mock(
             return_value=Response(200, json=job_page_payload)
         )
 
@@ -68,9 +66,9 @@ class TestMultiDimensionalExtractionListJobs:
     async def test_raises_authentication_error_on_401(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs").mock(return_value=Response(401))
+        respx.get(f"{workspace_url}/multi-dim-extraction/jobs").mock(return_value=Response(401))
 
         with pytest.raises(AuthenticationError):
             await client.mde.list_jobs()
@@ -82,10 +80,10 @@ class TestMultiDimensionalExtractionCreateJob:
     async def test_creates_job_with_schema_and_file_ids(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
-        route = respx.post(f"{base_url}/api/core/multi-dim-extraction/jobs").mock(
+        route = respx.post(f"{workspace_url}/multi-dim-extraction/jobs").mock(
             return_value=Response(200, json=job_payload)
         )
 
@@ -100,10 +98,10 @@ class TestMultiDimensionalExtractionCreateJob:
     async def test_sends_prompt_with_fixed_schema(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
-        route = respx.post(f"{base_url}/api/core/multi-dim-extraction/jobs").mock(
+        route = respx.post(f"{workspace_url}/multi-dim-extraction/jobs").mock(
             return_value=Response(200, json=job_payload)
         )
         schema = _schema_input()
@@ -123,10 +121,10 @@ class TestMultiDimensionalExtractionCreateJob:
     async def test_creates_prompt_only_job(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
-        route = respx.post(f"{base_url}/api/core/multi-dim-extraction/jobs").mock(
+        route = respx.post(f"{workspace_url}/multi-dim-extraction/jobs").mock(
             return_value=Response(200, json=job_payload)
         )
 
@@ -143,9 +141,9 @@ class TestMultiDimensionalExtractionCreateJob:
     async def test_raises_api_error_on_500(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.post(f"{base_url}/api/core/multi-dim-extraction/jobs").mock(return_value=Response(500))
+        respx.post(f"{workspace_url}/multi-dim-extraction/jobs").mock(return_value=Response(500))
 
         with pytest.raises(APIError) as exc_info:
             await client.mde.create_job(schema=_schema_input(), file_ids=[FILE_ID])
@@ -159,10 +157,10 @@ class TestMultiDimensionalExtractionGetters:
     async def test_returns_job_by_id(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         job_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs/{JOB_ID}").mock(
+        respx.get(f"{workspace_url}/multi-dim-extraction/jobs/{JOB_ID}").mock(
             return_value=Response(200, json=job_payload)
         )
 
@@ -174,10 +172,10 @@ class TestMultiDimensionalExtractionGetters:
     async def test_returns_job_inputs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         mde_job_inputs_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs/{JOB_ID}/inputs").mock(
+        respx.get(f"{workspace_url}/multi-dim-extraction/jobs/{JOB_ID}/inputs").mock(
             return_value=Response(200, json=mde_job_inputs_payload)
         )
 
@@ -191,10 +189,10 @@ class TestMultiDimensionalExtractionGetters:
     async def test_returns_job_outputs(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         mde_job_outputs_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs/{JOB_ID}/results").mock(
+        respx.get(f"{workspace_url}/multi-dim-extraction/jobs/{JOB_ID}/results").mock(
             return_value=Response(200, json=mde_job_outputs_payload)
         )
 
@@ -209,10 +207,10 @@ class TestMultiDimensionalExtractionGetters:
     async def test_returns_job_annotations(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
         annotation_payload: dict,
     ) -> None:
-        respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs/{JOB_ID}/annotations").mock(
+        respx.get(f"{workspace_url}/multi-dim-extraction/jobs/{JOB_ID}/annotations").mock(
             return_value=Response(200, json=[annotation_payload])
         )
 
@@ -224,9 +222,9 @@ class TestMultiDimensionalExtractionGetters:
     async def test_raises_not_found_on_404(
         self,
         client: BiolevateClient,
-        base_url: str,
+        workspace_url: str,
     ) -> None:
-        respx.get(f"{base_url}/api/core/multi-dim-extraction/jobs/{JOB_ID}").mock(
+        respx.get(f"{workspace_url}/multi-dim-extraction/jobs/{JOB_ID}").mock(
             return_value=Response(404, json={"error": "Not found"})
         )
 

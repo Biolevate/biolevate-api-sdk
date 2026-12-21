@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
+from uuid import UUID
 
 from biolevate.exceptions import APIError, AuthenticationError, NotFoundError
 
@@ -18,13 +19,15 @@ class CollectionsResource:
     for extraction or question answering jobs.
     """
 
-    def __init__(self, client: ApiClient) -> None:
+    def __init__(self, client: ApiClient, workspace_id: UUID) -> None:
         """Initialize the collections resource.
 
         Args:
             client: The API client.
+            workspace_id: Workspace selected for all requests.
         """
         self._client = client
+        self._workspace_id = workspace_id
 
     async def list(
         self,
@@ -61,6 +64,7 @@ class CollectionsResource:
 
         try:
             return await api.list_collections(
+                workspace_id=self._workspace_id,
                 page=page,
                 page_size=page_size,
                 sort_by=sort_by,
@@ -104,10 +108,11 @@ class CollectionsResource:
 
         try:
             return await api.create_collection(
+                workspace_id=self._workspace_id,
                 create_collection_request=CreateCollectionRequest(
                     name=name,
                     description=description,
-                )
+                ),
             )
         except UnauthorizedException as e:
             raise AuthenticationError("Authentication failed") from e
@@ -141,7 +146,7 @@ class CollectionsResource:
         api = CollectionsApi(self._client)
 
         try:
-            return await api.get_collection(id=collection_id)
+            return await api.get_collection(workspace_id=self._workspace_id, id=collection_id)
         except NotFoundException as e:
             raise NotFoundError(f"Collection '{collection_id}' not found") from e
         except UnauthorizedException as e:
@@ -185,6 +190,7 @@ class CollectionsResource:
 
         try:
             return await api.update_collection(
+                workspace_id=self._workspace_id,
                 id=collection_id,
                 update_collection_request=UpdateCollectionRequest(
                     name=name,
@@ -222,7 +228,7 @@ class CollectionsResource:
         api = CollectionsApi(self._client)
 
         try:
-            await api.delete_collection(id=collection_id)
+            await api.delete_collection(workspace_id=self._workspace_id, id=collection_id)
         except NotFoundException as e:
             raise NotFoundError(f"Collection '{collection_id}' not found") from e
         except UnauthorizedException as e:
@@ -269,6 +275,7 @@ class CollectionsResource:
 
         try:
             return await api.list_collection_files(
+                workspace_id=self._workspace_id,
                 id=collection_id,
                 page=page,
                 page_size=page_size,
@@ -313,6 +320,7 @@ class CollectionsResource:
 
         try:
             await api.add_file_to_collection(
+                workspace_id=self._workspace_id,
                 id=collection_id,
                 add_file_to_collection_request=AddFileToCollectionRequest(
                     fileId=file_id,
@@ -355,6 +363,7 @@ class CollectionsResource:
 
         try:
             await api.remove_file_from_collection(
+                workspace_id=self._workspace_id,
                 id=collection_id,
                 file_id=file_id,
             )

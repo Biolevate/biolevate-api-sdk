@@ -5,15 +5,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | [**ProviderIdExternal**](ProviderIdExternal.md) |  | [optional] 
-**created_time** | **int** |  | [optional] 
-**owner** | [**UserIdExternal**](UserIdExternal.md) |  | [optional] 
-**policy** | [**PolicyIdExternal**](PolicyIdExternal.md) |  | [optional] 
-**name** | **str** |  | [optional] 
-**icon** | **str** |  | [optional] 
-**config** | [**FSProviderConfigurationExternal**](FSProviderConfigurationExternal.md) |  | [optional] 
-**type** | **str** |  | [optional] 
-**system** | **bool** |  | [optional] 
+**config** | [**FSProviderConfigurationExternal**](FSProviderConfigurationExternal.md) |  | [optional]
+**created_time** | **int** |  | [optional]
+**icon** | **str** |  | [optional]
+**id** | [**ProviderIdExternal**](ProviderIdExternal.md) |  | [optional]
+**name** | **str** |  | [optional]
+**owner** | [**UserIdExternal**](UserIdExternal.md) |  | [optional]
+**system** | **bool** |  | [optional]
+**type** | **str** |  | [optional]
 
 ## Example
 
@@ -33,5 +32,3 @@ fs_provider_external_dict = fs_provider_external_instance.to_dict()
 fs_provider_external_from_dict = FSProviderExternal.from_dict(fs_provider_external_dict)
 ```
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
-
-
